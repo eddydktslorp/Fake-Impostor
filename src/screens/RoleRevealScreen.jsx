@@ -156,7 +156,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
     revealedRef.current = true;
     drag.current.active = false;
     front.style.transition =
-      "transform .22s cubic-bezier(.25,1.4,.5,1), opacity .18s ease";
+      "transform .24s cubic-bezier(.22,1,.36,1), opacity .2s ease";
     front.style.transform = "translateY(-140px)";
     front.style.opacity = "0";
     front.style.pointerEvents = "none";
@@ -186,7 +186,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
       const back = backRef.current;
       if (front) {
         front.style.transition =
-          "transform .25s cubic-bezier(.25,1.4,.5,1), opacity .18s ease";
+          "transform .24s cubic-bezier(.22,1,.36,1), opacity .18s ease";
         front.style.transform = "translateY(0px)";
         front.style.opacity = "1";
       }
@@ -238,20 +238,17 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
 
     const front = frontRef.current;
     const back = backRef.current;
-    const progress = Math.min(
-      1,
-      Math.abs(distance) / SWIPE_THRESHOLD,
-    );
     if (front) {
       front.style.transform = `translateY(${distance}px)`;
-      front.style.opacity = String(1 - progress * 0.2);
+      front.style.opacity = "1";
     }
     if (back) {
-      back.style.opacity = revealedRef.current
-        ? "1"
-        : String(progress);
+      back.style.opacity = revealedRef.current ? "1" : "0";
     }
-  }, []);
+    if (distance <= -SWIPE_THRESHOLD) {
+      completeReveal();
+    }
+  }, [completeReveal]);
 
   const handlePointerEnd = useCallback(
     (event) => {
@@ -394,7 +391,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
                 Desliza hacia arriba
               </p>
               <p style={{ fontSize: 13, color: "var(--ink-3)" }}>
-                y suelta para ver tu rol
+                La tarjeta quedará descubierta
               </p>
             </div>
             <div

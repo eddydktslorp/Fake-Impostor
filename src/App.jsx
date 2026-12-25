@@ -8,6 +8,7 @@ import {
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { ExitDialog } from "./components/ExitDialog.jsx";
+import { NoticeDialog } from "./components/NoticeDialog.jsx";
 import { Backdrop } from "./components/ui.jsx";
 import { STORAGE_KEYS } from "./game/constants.js";
 import { buildRound } from "./game/rules.js";
@@ -26,8 +27,6 @@ const IS_NATIVE = Capacitor.isNativePlatform();
 
 const BACK_TARGETS = Object.freeze({
   settings: "home",
-  cover: "settings",
-  debate: "cover",
   vote: "debate",
   result: "settings",
 });
@@ -65,12 +64,49 @@ export default function App() {
   const [vote, setVote] = useState(null);
   const [debateDeadline, setDebateDeadline] =
     useState(null);
+  const [roundNotice, setRoundNotice] = useState(null);
   const [showExit, setShowExit] = useState(false);
   const [deviceProfile] = useState(getDeviceProfile);
 
   const screenRef = useRef(screen);
+  const debateDeadlineRef = useRef(null);
   const skipNextHistoryPush = useRef(false);
   const exitingRef = useRef(false);
+
+  const updateDeadline = useCallback((value) => {
+    debateDeadlineRef.current = value;
+    setDebateDeadline(value);
+  }, []);
+
+  const getBackTarget = useCallback((current) => {
+    if (current === "cover" || current === "debate") {
+      return null;
+    }
+    if (
+      current === "vote" &&
+      (debateDeadlineRef.current === null ||
+        Date.now() >= debateDeadlineRef.current)
+    ) {
+      return null;
+    }
+    return BACK_TARGETS[current] ?? "home";
+  }, []);
+
+  const showBlockedBack = useCallback((current) => {
+    if (current === "vote") {
+      setRoundNotice({
+        title: "El debate ya terminó",
+        message:
+          "Completa la votación para continuar. Volver al debate ya no está disponible.",
+      });
+      return;
+    }
+    setRoundNotice({
+      title: "La ronda está en curso",
+      message:
+        "No puedes volver a las tarjetas ni reiniciar los roles. Completa la ronda para cambiar la configuración.",
+    });
+  }, []);
 
   useEffect(() => {
     screenRef.current = screen;
@@ -99,7 +135,12 @@ export default function App() {
         setShowExit(true);
         return;
       }
-      const target = BACK_TARGETS[current] ?? "home";
+      const target = getBackTarget(current);
+      if (!target) {
+        window.history.pushState({ screen: current }, "");
+        showBlockedBack(current);
+        return;
+      }
       skipNextHistoryPush.current = true;
       screenRef.current = target;
       setScreen(target);
@@ -107,7 +148,7 @@ export default function App() {
     window.addEventListener("popstate", handlePopState);
     return () =>
       window.removeEventListener("popstate", handlePopState);
-  }, []);
+  }, [getBackTarget, showBlockedBack]);
 
   useEffect(() => {
     if (!IS_NATIVE) return undefined;
@@ -118,8 +159,12 @@ export default function App() {
         setShowExit(true);
         return;
       }
-      const target =
-        BACK_TARGETS[screenRef.current] ?? "home";
+      const current = screenRef.current;
+      const target = getBackTarget(current);
+      if (!target) {
+        showBlockedBack(current);
+        return;
+      }
       skipNextHistoryPush.current = true;
       screenRef.current = target;
       setScreen(target);
@@ -134,7 +179,7 @@ export default function App() {
       active = false;
       subscription?.remove();
     };
-  }, []);
+  }, [getBackTarget, showBlockedBack]);
 
   useEffect(() => {
     writeStorage(STORAGE_KEYS.config, config);
@@ -149,12 +194,16 @@ export default function App() {
   }, [packages]);
 
   const navigateBack = useCallback(() => {
-    const target =
-      BACK_TARGETS[screenRef.current] ?? "home";
+    const current = screenRef.current;
+    const target = getBackTarget(current);
+    if (!target) {
+      showBlockedBack(current);
+      return;
+    }
     skipNextHistoryPush.current = true;
     screenRef.current = target;
     setScreen(target);
-  }, []);
+  }, [getBackTarget, showBlockedBack]);
 
   const handleBackButton = useCallback(() => {
     if (IS_NATIVE) {
@@ -174,10 +223,10 @@ export default function App() {
     setRound(nextRound);
     setRevealIndex(0);
     setVote(null);
-    setDebateDeadline(null);
+    updateDeadline(null);
     setScreen("cover");
     return true;
-  }, [config, packages, players]);
+  }, [config, packages, players, updateDeadline]);
 
   const openSetup = useCallback(
     () => setScreen("settings"),
@@ -195,11 +244,11 @@ export default function App() {
 
   const startDebate = useCallback(() => {
     if (!round) return;
-    setDebateDeadline(
+    updateDeadline(
       Date.now() + round.debateSeconds * 1000,
     );
     setScreen("debate");
-  }, [round]);
+  }, [round, updateDeadline]);
 
   const goToVote = useCallback(
     () => setScreen("vote"),
@@ -215,9 +264,9 @@ export default function App() {
     setRound(null);
     setRevealIndex(0);
     setVote(null);
-    setDebateDeadline(null);
+    updateDeadline(null);
     setScreen("settings");
-  }, []);
+  }, [updateDeadline]);
 
   const exitGame = useCallback(async () => {
     setShowExit(false);
@@ -306,6 +355,7 @@ export default function App() {
           totalSeconds={round.debateSeconds}
           players={players}
           debateOrder={round.debateOrder}
+          debateShuffled={round.debateWasShuffled}
           onVote={goToVote}
         />
       )}
@@ -336,6 +386,13 @@ export default function App() {
         <ExitDialog
           onCancel={cancelExit}
           onConfirm={exitGame}
+        />
+      )}
+      {roundNotice && (
+        <NoticeDialog
+          title={roundNotice.title}
+          message={roundNotice.message}
+          onClose={() => setRoundNotice(null)}
         />
       )}
     </div>

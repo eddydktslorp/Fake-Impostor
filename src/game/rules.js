@@ -16,6 +16,21 @@ export const shuffle = (items) => {
   return result;
 };
 
+const shuffledPlayerOrder = (players) => {
+  if (players.length < 2) return [...players];
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const candidate = shuffle(players);
+    if (
+      candidate.some(
+        (player, index) => player.id !== players[index].id,
+      )
+    ) {
+      return candidate;
+    }
+  }
+  return [...players.slice(1), players[0]];
+};
+
 export const pickRandom = (items) =>
   items[Math.floor(Math.random() * items.length)];
 
@@ -346,11 +361,14 @@ export function buildRound({ players, config, packages }) {
     assignments,
     impostorIds: [...impostorIds],
     revealOrder: effective.ordenAleatorio
-      ? shuffle(players)
+      ? shuffledPlayerOrder(players)
       : [...players],
     debateOrder: effective.debateOrdenAleatorio
-      ? shuffle(players)
+      ? shuffledPlayerOrder(players)
       : [...players],
+    debateWasShuffled: Boolean(
+      effective.debateOrdenAleatorio,
+    ),
     debateSeconds: effective.tiempoDebate,
   };
 }

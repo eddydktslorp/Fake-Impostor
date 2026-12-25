@@ -33,6 +33,7 @@ function WordsTab({
   onResetScroll,
 }) {
   const [view, setView] = useState("list");
+  const [query, setQuery] = useState("");
   const changeView = useCallback(
     (nextView) => {
       setView(nextView);
@@ -69,6 +70,32 @@ function WordsTab({
   );
   const editingPackage = packages.find(
     (pack) => String(pack.id) === String(editId),
+  );
+  const normalizedQuery = cleanText(
+    query,
+    40,
+  ).toLocaleLowerCase("es");
+  const visiblePackages = useMemo(() => {
+    if (!normalizedQuery) return packages;
+    return packages.filter(
+      (pack) =>
+        pack.nom
+          .toLocaleLowerCase("es")
+          .includes(normalizedQuery) ||
+        pack.palabras.some((word) =>
+          word.p
+            .toLocaleLowerCase("es")
+            .includes(normalizedQuery),
+        ),
+    );
+  }, [normalizedQuery, packages]);
+  const totalWords = useMemo(
+    () =>
+      packages.reduce(
+        (total, pack) => total + pack.palabras.length,
+        0,
+      ),
+    [packages],
   );
 
   const goToList = () => {
@@ -139,6 +166,7 @@ function WordsTab({
       },
     ]);
     resetManualForm();
+    setQuery("");
     changeView("list");
   };
 
@@ -172,6 +200,7 @@ function WordsTab({
     setAiResponse("");
     setTopic("");
     setParseError("");
+    setQuery("");
     changeView("list");
   };
 
@@ -859,11 +888,93 @@ function WordsTab({
         gap: 10,
       }}
     >
-      {packages.map((pack, index) => (
+      <div className="words-toolbar">
+        <div className="words-search">
+          <input
+            className="inp words-search-input"
+            aria-label="Buscar paquete o palabra"
+            placeholder="🔎 Buscar paquete o palabra"
+            autoComplete="off"
+            maxLength={40}
+            value={query}
+            onChange={(event) =>
+              setQuery(event.target.value)
+            }
+          />
+          {query && (
+            <button
+              type="button"
+              className="words-search-clear"
+              aria-label="Limpiar búsqueda"
+              onClick={() => setQuery("")}
+            >
+              ×
+            </button>
+          )}
+        </div>
+        <div className="words-actions">
+          <button
+            type="button"
+            className="btn btn-ghost w100"
+            style={{
+              fontSize: 14,
+              padding: "13px 8px",
+              flexDirection: "column",
+              gap: 4,
+              height: "auto",
+            }}
+            onClick={() => {
+              resetManualForm();
+              changeView("manual");
+            }}
+          >
+            <span style={{ fontSize: 20 }} aria-hidden="true">
+              ✍️
+            </span>
+            <span>Manual</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost w100"
+            style={{
+              fontSize: 14,
+              padding: "13px 8px",
+              flexDirection: "column",
+              gap: 4,
+              height: "auto",
+              background: "var(--a-dim)",
+              borderColor: "rgba(124,109,250,.35)",
+              color: "var(--a)",
+            }}
+            onClick={() => {
+              setParseError("");
+              setAiPreview(null);
+              changeView("ai");
+            }}
+          >
+            <span style={{ fontSize: 20 }} aria-hidden="true">
+              ✨
+            </span>
+            <span>Generar con IA</span>
+          </button>
+        </div>
+        <p
+          className="inline-note words-summary"
+          style={{ marginTop: 0 }}
+        >
+          {normalizedQuery
+            ? `${visiblePackages.length} de ${packages.length} paquetes`
+            : `${packages.length} paquetes · ${totalWords} palabras`}
+        </p>
+      </div>
+
+      {visiblePackages.map((pack, index) => (
         <div
           key={pack.id}
           className="pkrow a-fadeUp"
-          style={{ animationDelay: `${index * 0.04}s` }}
+          style={{
+            animationDelay: `${Math.min(index, 8) * 0.04}s`,
+          }}
         >
           <div>
             <div style={{ fontWeight: 700, fontSize: 16 }}>
@@ -951,59 +1062,11 @@ function WordsTab({
           </div>
         </div>
       ))}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 10,
-          marginTop: 4,
-        }}
-      >
-        <button
-          type="button"
-          className="btn btn-ghost w100"
-          style={{
-            fontSize: 14,
-            padding: "13px 8px",
-            flexDirection: "column",
-            gap: 4,
-            height: "auto",
-          }}
-          onClick={() => {
-            resetManualForm();
-            changeView("manual");
-          }}
-        >
-          <span style={{ fontSize: 20 }} aria-hidden="true">
-            ✍️
-          </span>
-          <span>Manual</span>
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost w100"
-          style={{
-            fontSize: 14,
-            padding: "13px 8px",
-            flexDirection: "column",
-            gap: 4,
-            height: "auto",
-            background: "var(--a-dim)",
-            borderColor: "rgba(124,109,250,.35)",
-            color: "var(--a)",
-          }}
-          onClick={() => {
-            setParseError("");
-            setAiPreview(null);
-            changeView("ai");
-          }}
-        >
-          <span style={{ fontSize: 20 }} aria-hidden="true">
-            ✨
-          </span>
-          <span>Generar con IA</span>
-        </button>
-      </div>
+      {visiblePackages.length === 0 && (
+        <p className="empty-state">
+          No hay paquetes que coincidan con la búsqueda.
+        </p>
+      )}
     </div>
   );
 }

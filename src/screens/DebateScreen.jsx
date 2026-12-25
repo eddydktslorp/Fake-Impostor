@@ -7,7 +7,10 @@ import {
   useState,
 } from "react";
 
-const DebatesStrip = memo(function DebateStrip({ players }) {
+const DebatesStrip = memo(function DebateStrip({
+  players,
+  shuffled,
+}) {
   return (
     <div
       className="card-glass w100 a-fadeUp"
@@ -16,9 +19,19 @@ const DebatesStrip = memo(function DebateStrip({ players }) {
         animationDelay: ".14s",
       }}
     >
-      <p className="lbl" style={{ marginBottom: 10 }}>
-        Orden del debate
-      </p>
+      <div className="debate-order-title">
+        <p className="lbl" style={{ marginBottom: 10 }}>
+          Orden del debate
+        </p>
+        {shuffled && (
+          <span
+            className="bdg bdg-a"
+            style={{ fontSize: 10, marginBottom: 8 }}
+          >
+            🎲 Aleatorio
+          </span>
+        )}
+      </div>
       <div className="dstrip">
         {players.map((player, index) => (
           <Fragment key={player.id}>
@@ -53,6 +66,7 @@ export const DebateScreen = memo(function DebateScreen({
   totalSeconds,
   players,
   debateOrder,
+  debateShuffled,
   onVote,
 }) {
   const safeTotal = Math.max(1, totalSeconds);
@@ -233,7 +247,10 @@ export const DebateScreen = memo(function DebateScreen({
           </div>
         </div>
 
-        <DebatesStrip players={order} />
+        <DebatesStrip
+          players={order}
+          shuffled={debateShuffled}
+        />
 
         <button
           type="button"
