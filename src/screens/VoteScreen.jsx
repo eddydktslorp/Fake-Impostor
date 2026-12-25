@@ -4,15 +4,12 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  Avatar,
-  Backdrop,
-} from "../components/ui.jsx";
+import { Avatar } from "../components/ui.jsx";
+import { getPlayerLabel } from "../game/rules.js";
 
 export const VoteScreen = memo(function VoteScreen({
   players,
   onConfirm,
-  compact,
 }) {
   const [selected, setSelected] = useState(null);
   const firedRef = useRef(false);
@@ -27,11 +24,10 @@ export const VoteScreen = memo(function VoteScreen({
     <div
       className="screen"
       style={{
-        background: "var(--void)",
-        padding: "20px 16px 100px",
+        padding:
+          "calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))",
       }}
     >
-      <Backdrop compact={compact} />
       <div
         className="content"
         style={{ position: "relative", zIndex: 1 }}
@@ -103,7 +99,7 @@ export const VoteScreen = memo(function VoteScreen({
                       : "var(--ink-2)",
                   }}
                 >
-                  {player.nombre}
+                  {getPlayerLabel(player)}
                 </span>
                 {chosen && (
                   <span

@@ -3,9 +3,9 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
-import { Backdrop } from "../components/ui.jsx";
 import { AVATARS, LIMITS } from "../game/constants.js";
 import {
   clamp,
@@ -31,10 +31,13 @@ export const SetupScreen = memo(function SetupScreen({
   setPackages,
   onBack,
   onStart,
-  compact,
 }) {
   const [tab, setTab] = useState("game");
+  const screenRef = useRef(null);
   const maxImp = maxImpostors(players.length);
+  const resetScroll = useCallback(() => {
+    screenRef.current?.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     if (config.numImpostores > maxImp) {
@@ -86,15 +89,20 @@ export const SetupScreen = memo(function SetupScreen({
     [config, players, packages],
   );
 
+  const selectTab = (nextTab) => {
+    if (nextTab === tab) return;
+    setTab(nextTab);
+    resetScroll();
+  };
+
   return (
     <div
-      className="screen"
+      ref={screenRef}
+      className="screen setup-screen"
       style={{
-        background: "var(--abyss)",
         paddingBottom: 170,
       }}
     >
-      <Backdrop compact={compact} />
       <div
         className="content"
         style={{ position: "relative", zIndex: 1 }}
@@ -104,7 +112,8 @@ export const SetupScreen = memo(function SetupScreen({
             display: "flex",
             alignItems: "center",
             gap: 12,
-            padding: "20px 0 18px",
+            padding:
+              "calc(20px + env(safe-area-inset-top)) 0 18px",
           }}
         >
           <button
@@ -127,7 +136,7 @@ export const SetupScreen = memo(function SetupScreen({
           </h2>
         </div>
         <div
-          className="tab-bar"
+          className="tab-bar setup-tabs"
           role="tablist"
           aria-label="Secciones de preparación"
           style={{ marginBottom: 18 }}
@@ -139,7 +148,7 @@ export const SetupScreen = memo(function SetupScreen({
               role="tab"
               aria-selected={tab === item.id}
               className={`tab${tab === item.id ? " on" : ""}`}
-              onClick={() => setTab(item.id)}
+              onClick={() => selectTab(item.id)}
             >
               {item.label}
             </button>
@@ -170,6 +179,7 @@ export const SetupScreen = memo(function SetupScreen({
             <WordsTab
               packages={packages}
               setPackages={setPackages}
+              onResetScroll={resetScroll}
             />
           )}
         </div>
@@ -177,7 +187,7 @@ export const SetupScreen = memo(function SetupScreen({
       </div>
 
       <div
-        className="bottom-bar"
+        className="bottom-bar setup-bottom-bar"
         style={{
           flexDirection: "column",
           alignItems: "center",

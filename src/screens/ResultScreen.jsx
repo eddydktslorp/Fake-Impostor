@@ -1,9 +1,7 @@
 import { memo } from "react";
-import {
-  Avatar,
-  Backdrop,
-} from "../components/ui.jsx";
+import { Avatar } from "../components/ui.jsx";
 import { MODES_BY_ID } from "../game/constants.js";
+import { getPlayerLabel } from "../game/rules.js";
 
 export const ResultScreen = memo(function ResultScreen({
   civiliansWon,
@@ -12,11 +10,31 @@ export const ResultScreen = memo(function ResultScreen({
   voted,
   mode,
   wasRandom,
+  assignments,
+  players,
   onPlayAgain,
-  compact,
+  onChangeSetup,
 }) {
   const severalImpostors = impostors.length > 1;
   const selectedMode = MODES_BY_ID[mode];
+  const detective = players.find(
+    (player) => assignments[player.id]?.rol === "detective",
+  );
+  const detectiveAlsoWhite = detective
+    ? Boolean(assignments[detective.id]?.esBlancoDetective)
+    : false;
+  const whitePlayers = players.filter(
+    (player) => assignments[player.id]?.rol === "white",
+  );
+  const blindImpostorIds = new Set(
+    players
+      .filter(
+        (player) => assignments[player.id]?.rol === "blind",
+      )
+      .map((player) => player.id),
+  );
+  const hasSpecialRoles =
+    Boolean(detective) || whitePlayers.length > 0;
 
   return (
     <div
@@ -24,13 +42,13 @@ export const ResultScreen = memo(function ResultScreen({
         civiliansWon ? "res-civil" : "res-imp"
       }`}
       style={{
-        justifyContent: "center",
         minHeight: "100%",
-        padding: "28px 20px",
+        padding:
+          "calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))",
       }}
     >
-      <Backdrop compact={compact} />
       <div
+        className="centered-stack"
         style={{
           position: "relative",
           zIndex: 1,
@@ -50,10 +68,10 @@ export const ResultScreen = memo(function ResultScreen({
           style={{ textAlign: "center" }}
         >
           <h1
+            className="result-title"
             style={{
               fontFamily: "var(--serif)",
               fontStyle: "italic",
-              fontSize: 46,
               color: civiliansWon
                 ? "var(--civil)"
                 : "var(--imp)",
@@ -78,7 +96,11 @@ export const ResultScreen = memo(function ResultScreen({
             }}
           >
             {civiliansWon
-              ? `Votaron a ${voted?.nombre ?? "un impostor"}`
+              ? `Votaron a ${
+                  voted
+                    ? getPlayerLabel(voted)
+                    : "un impostor"
+                }`
               : severalImpostors
                 ? "Los impostores sobrevivieron"
                 : "El impostor sobrevivió"}
@@ -156,22 +178,82 @@ export const ResultScreen = memo(function ResultScreen({
               >
                 <Avatar player={player} size={36} />
                 <span style={{ fontWeight: 700, fontSize: 15 }}>
-                  {player.nombre}
+                  {getPlayerLabel(player)}
                 </span>
-                <span aria-hidden="true">🔴</span>
+                {blindImpostorIds.has(player.id) ? (
+                  <span className="result-role-tag">
+                    🙈 Ciego
+                  </span>
+                ) : (
+                  <span aria-hidden="true">🔴</span>
+                )}
               </div>
             ))}
           </div>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-primary w100 a-fadeUp"
-          style={{ fontSize: 19, animationDelay: ".26s" }}
-          onClick={onPlayAgain}
+        {hasSpecialRoles && (
+          <div
+            className="card-glass w100 a-fadeUp"
+            style={{
+              animationDelay: ".22s",
+              background: "rgba(255,255,255,.07)",
+            }}
+          >
+            <p className="lbl">Roles especiales</p>
+            <div className="result-role-list">
+              {detective && (
+                <div className="result-role-chip">
+                  <Avatar player={detective} size={36} />
+                  <span style={{ fontWeight: 700, fontSize: 15 }}>
+                    {getPlayerLabel(detective)}
+                  </span>
+                  <span className="result-role-tag">
+                    {detectiveAlsoWhite
+                      ? "🕵️ Detective + Blanco"
+                      : "🕵️ Detective"}
+                  </span>
+                </div>
+              )}
+              {whitePlayers.map((player) => (
+                <div
+                  key={player.id}
+                  className="result-role-chip"
+                >
+                  <Avatar player={player} size={36} />
+                  <span style={{ fontWeight: 700, fontSize: 15 }}>
+                    {getPlayerLabel(player)}
+                  </span>
+                  <span className="result-role-tag">
+                    ⬜ Blanco
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div
+          className="result-actions a-fadeUp"
+          style={{ animationDelay: ".26s" }}
         >
-          🔄 &nbsp;Jugar de nuevo
-        </button>
+          <button
+            type="button"
+            className="btn btn-primary w100"
+            style={{ fontSize: 19 }}
+            onClick={onPlayAgain}
+          >
+            🔄 &nbsp;Jugar otra vez
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost w100"
+            style={{ fontSize: 15 }}
+            onClick={onChangeSetup}
+          >
+            ⚙️ &nbsp;Cambiar configuración
+          </button>
+        </div>
       </div>
     </div>
   );

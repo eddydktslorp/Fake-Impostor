@@ -1,42 +1,58 @@
 import { memo } from "react";
-import { Backdrop, GhostLogo } from "../components/ui.jsx";
-import { APP_VERSION, MODES } from "../game/constants.js";
+import { GhostLogo } from "../components/ui.jsx";
+import {
+  APP_VERSION,
+  MODES,
+  MODES_BY_ID,
+} from "../game/constants.js";
 
 export const HomeScreen = memo(function HomeScreen({
   onPlay,
   onSetup,
-  compact,
+  config,
+  playerCount,
 }) {
+  const currentMode = MODES_BY_ID[config.modo] ?? MODES[0];
+  const modeName =
+    config.modo === "random" &&
+    config.randTotalmenteAleatorio
+      ? "Aleatorio total"
+      : currentMode.nom;
+  const minutes = Math.floor(config.tiempoDebate / 60);
+  const seconds = String(config.tiempoDebate % 60).padStart(
+    2,
+    "0",
+  );
+
   return (
     <div
       className="screen"
       style={{
-        justifyContent: "center",
         minHeight: "100%",
-        background: "var(--void)",
       }}
     >
-      <Backdrop compact={compact} />
       <div
+        className="home-content"
         style={{
           position: "relative",
           zIndex: 1,
           width: "100%",
           maxWidth: 380,
-          padding: "0 24px",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
         }}
       >
-        <div className="a-float" style={{ marginBottom: 22 }}>
+        <div
+          className="a-float home-logo"
+          style={{ marginBottom: 22 }}
+        >
           <GhostLogo size={96} color="#7c6dfa" />
         </div>
         <h1
-          className="a-fadeUp"
+          className="a-fadeUp home-title"
           style={{
             fontFamily: "var(--serif)",
-            fontSize: 58,
             lineHeight: 0.95,
             textAlign: "center",
             marginBottom: 14,
@@ -51,7 +67,7 @@ export const HomeScreen = memo(function HomeScreen({
           <em>Impostor</em>
         </h1>
         <p
-          className="a-fadeUp"
+          className="a-fadeUp home-tagline"
           style={{
             color: "var(--ink-2)",
             fontSize: 15,
@@ -63,7 +79,7 @@ export const HomeScreen = memo(function HomeScreen({
           Descubre quién miente entre vosotros
         </p>
         <div
-          className="a-fadeUp"
+          className="a-fadeUp home-modes"
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -84,7 +100,7 @@ export const HomeScreen = memo(function HomeScreen({
           ))}
         </div>
         <div
-          className="a-fadeUp"
+          className="a-fadeUp home-actions"
           style={{
             display: "flex",
             flexDirection: "column",
@@ -109,6 +125,10 @@ export const HomeScreen = memo(function HomeScreen({
           >
             ⚙️ &nbsp;Configurar partida
           </button>
+          <p className="home-meta">
+            Partida guardada: {currentMode.ico} {modeName} ·{" "}
+            {playerCount} jugadores · {minutes}:{seconds}
+          </p>
         </div>
       </div>
       <div className="version-tag">v{APP_VERSION}</div>

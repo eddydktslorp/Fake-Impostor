@@ -8,6 +8,7 @@ import {
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { ExitDialog } from "./components/ExitDialog.jsx";
+import { Backdrop } from "./components/ui.jsx";
 import { STORAGE_KEYS } from "./game/constants.js";
 import { buildRound } from "./game/rules.js";
 import {
@@ -62,6 +63,8 @@ export default function App() {
   const [round, setRound] = useState(null);
   const [revealIndex, setRevealIndex] = useState(0);
   const [vote, setVote] = useState(null);
+  const [debateDeadline, setDebateDeadline] =
+    useState(null);
   const [showExit, setShowExit] = useState(false);
   const [deviceProfile] = useState(getDeviceProfile);
 
@@ -167,22 +170,36 @@ export default function App() {
       config,
       packages,
     });
-    if (!nextRound) return;
+    if (!nextRound) return false;
     setRound(nextRound);
     setRevealIndex(0);
     setVote(null);
+    setDebateDeadline(null);
     setScreen("cover");
+    return true;
   }, [config, packages, players]);
+
+  const openSetup = useCallback(
+    () => setScreen("settings"),
+    [],
+  );
+
+  const quickPlay = useCallback(() => {
+    if (!startGame()) openSetup();
+  }, [openSetup, startGame]);
 
   const nextPlayer = useCallback(
     () => setRevealIndex((index) => index + 1),
     [],
   );
 
-  const startDebate = useCallback(
-    () => setScreen("debate"),
-    [],
-  );
+  const startDebate = useCallback(() => {
+    if (!round) return;
+    setDebateDeadline(
+      Date.now() + round.debateSeconds * 1000,
+    );
+    setScreen("debate");
+  }, [round]);
 
   const goToVote = useCallback(
     () => setScreen("vote"),
@@ -194,10 +211,11 @@ export default function App() {
     setScreen("result");
   }, []);
 
-  const playAgain = useCallback(() => {
+  const returnToSetup = useCallback(() => {
     setRound(null);
     setRevealIndex(0);
     setVote(null);
+    setDebateDeadline(null);
     setScreen("settings");
   }, []);
 
@@ -242,11 +260,14 @@ export default function App() {
         deviceProfile.lowFx ? " low-fx" : ""
       }`}
     >
+      <Backdrop compact={deviceProfile.compact} />
+
       {screen === "home" && (
         <HomeScreen
-          onPlay={() => setScreen("settings")}
-          onSetup={() => setScreen("settings")}
-          compact={deviceProfile.compact}
+          onPlay={quickPlay}
+          onSetup={openSetup}
+          config={config}
+          playerCount={players.length}
         />
       )}
 
@@ -260,7 +281,6 @@ export default function App() {
           setPackages={setPackages}
           onBack={handleBackButton}
           onStart={startGame}
-          compact={deviceProfile.compact}
         />
       )}
 
@@ -277,17 +297,16 @@ export default function App() {
             }
             onNext={nextPlayer}
             onStartDebate={startDebate}
-            compact={deviceProfile.compact}
           />
         )}
 
       {screen === "debate" && round && (
         <DebateScreen
-          initialSeconds={round.debateSeconds}
+          deadline={debateDeadline}
+          totalSeconds={round.debateSeconds}
           players={players}
           debateOrder={round.debateOrder}
           onVote={goToVote}
-          compact={deviceProfile.compact}
         />
       )}
 
@@ -295,7 +314,6 @@ export default function App() {
         <VoteScreen
           players={players}
           onConfirm={confirmVote}
-          compact={deviceProfile.compact}
         />
       )}
 
@@ -307,8 +325,10 @@ export default function App() {
           voted={result.voted}
           mode={round.mode}
           wasRandom={round.wasRandom}
-          onPlayAgain={playAgain}
-          compact={deviceProfile.compact}
+          assignments={round.assignments}
+          players={players}
+          onPlayAgain={startGame}
+          onChangeSetup={returnToSetup}
         />
       )}
 

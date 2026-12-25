@@ -6,7 +6,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { Backdrop } from "../components/ui.jsx";
 
 const DebatesStrip = memo(function DebateStrip({ players }) {
   return (
@@ -50,24 +49,38 @@ const RADIUS = 62;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export const DebateScreen = memo(function DebateScreen({
-  initialSeconds,
+  deadline,
+  totalSeconds,
   players,
   debateOrder,
   onVote,
-  compact,
 }) {
-  const [remaining, setRemaining] = useState(initialSeconds);
+  const safeTotal = Math.max(1, totalSeconds);
+  const [remaining, setRemaining] = useState(() =>
+    deadline == null
+      ? safeTotal
+      : Math.max(
+          0,
+          Math.ceil((deadline - Date.now()) / 1000),
+        ),
+  );
   const firedRef = useRef(false);
   const order = debateOrder ?? players;
 
   useEffect(() => {
-    if (remaining <= 0) return undefined;
-    const timer = setTimeout(
-      () => setRemaining((value) => Math.max(0, value - 1)),
-      1000,
-    );
-    return () => clearTimeout(timer);
-  }, [remaining]);
+    if (deadline == null) return undefined;
+    const update = () => {
+      const next = Math.max(
+        0,
+        Math.ceil((deadline - Date.now()) / 1000),
+      );
+      setRemaining((value) => (value === next ? value : next));
+    };
+    update();
+    if (Date.now() >= deadline) return undefined;
+    const timer = setInterval(update, 250);
+    return () => clearInterval(timer);
+  }, [deadline]);
 
   const voteNow = useCallback(() => {
     if (firedRef.current) return;
@@ -79,7 +92,6 @@ export const DebateScreen = memo(function DebateScreen({
     if (remaining === 0) voteNow();
   }, [remaining, voteNow]);
 
-  const safeTotal = Math.max(1, initialSeconds);
   const minutes = String(Math.floor(remaining / 60)).padStart(
     2,
     "0",
@@ -93,10 +105,9 @@ export const DebateScreen = memo(function DebateScreen({
     <div
       className="screen"
       style={{
-        justifyContent: "center",
         minHeight: "100%",
-        background: "var(--void)",
-        padding: "24px 20px",
+        padding:
+          "calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))",
       }}
     >
       <div
@@ -109,8 +120,8 @@ export const DebateScreen = memo(function DebateScreen({
             "radial-gradient(ellipse at 50% 10%,rgba(124,109,250,.2) 0%,transparent 55%)",
         }}
       />
-      <Backdrop compact={compact} />
       <div
+        className="centered-stack"
         style={{
           position: "relative",
           zIndex: 1,

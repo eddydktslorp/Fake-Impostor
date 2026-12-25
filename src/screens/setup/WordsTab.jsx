@@ -8,7 +8,10 @@ import {
 } from "react";
 import { Toggle } from "../../components/ui.jsx";
 import { buildAiPrompt, parseAiPackage } from "../../game/ai.js";
-import { LIMITS } from "../../game/constants.js";
+import {
+  DEFAULT_PACKAGES,
+  LIMITS,
+} from "../../game/constants.js";
 import {
   cleanText,
   cleanWords,
@@ -24,8 +27,19 @@ const sanitizeHints = (hints) =>
     .filter(Boolean)
     .slice(0, LIMITS.maxHintsPerWord);
 
-function WordsTab({ packages, setPackages }) {
+function WordsTab({
+  packages,
+  setPackages,
+  onResetScroll,
+}) {
   const [view, setView] = useState("list");
+  const changeView = useCallback(
+    (nextView) => {
+      setView(nextView);
+      onResetScroll?.();
+    },
+    [onResetScroll],
+  );
   const [packageName, setPackageName] = useState("");
   const [wordInput, setWordInput] = useState("");
   const [hints, setHints] = useState(EMPTY_HINTS);
@@ -58,7 +72,7 @@ function WordsTab({ packages, setPackages }) {
   );
 
   const goToList = () => {
-    setView("list");
+    changeView("list");
     setManualError("");
     setParseError("");
     setAiPreview(null);
@@ -125,7 +139,7 @@ function WordsTab({ packages, setPackages }) {
       },
     ]);
     resetManualForm();
-    setView("list");
+    changeView("list");
   };
 
   const parseResponse = () => {
@@ -158,7 +172,7 @@ function WordsTab({ packages, setPackages }) {
     setAiResponse("");
     setTopic("");
     setParseError("");
-    setView("list");
+    changeView("list");
   };
 
   const openEditor = useCallback((pack) => {
@@ -169,8 +183,8 @@ function WordsTab({ packages, setPackages }) {
         h: [...word.h],
       })),
     );
-    setView("edit");
-  }, []);
+    changeView("edit");
+  }, [changeView]);
 
   const saveEdition = () => {
     if (!editingPackage || editWords.length < 2) return;
@@ -187,7 +201,7 @@ function WordsTab({ packages, setPackages }) {
           : pack,
       ),
     );
-    setView("list");
+    changeView("list");
   };
 
   const removePackage = useCallback(
@@ -204,6 +218,40 @@ function WordsTab({ packages, setPackages }) {
       setPackages((previous) =>
         previous.filter(
           (item) => String(item.id) !== String(pack.id),
+        ),
+      );
+    },
+    [setPackages],
+  );
+
+  const restoreBuiltinPackage = useCallback(
+    (pack) => {
+      const fallback = DEFAULT_PACKAGES.find(
+        (item) => item.id === pack.id,
+      );
+      if (!fallback) return;
+      if (
+        typeof window !== "undefined" &&
+        !window.confirm(
+          `¿Restaurar «${pack.nom}»? Se perderán los cambios en sus palabras.`,
+        )
+      ) {
+        return;
+      }
+      setPackages((previous) =>
+        previous.map((item) =>
+          String(item.id) === String(pack.id)
+            ? {
+                ...item,
+                nom: fallback.nom,
+                palabras: fallback.palabras.map(
+                  (word) => ({
+                    p: word.p,
+                    h: [...word.h],
+                  }),
+                ),
+              }
+            : item,
         ),
       );
     },
@@ -853,6 +901,24 @@ function WordsTab({ packages, setPackages }) {
             >
               ✏️
             </button>
+            {pack.builtin && (
+              <button
+                type="button"
+                className="btn-sq"
+                aria-label={`Restaurar ${pack.nom}`}
+                style={{
+                  color: "var(--det)",
+                  fontSize: 15,
+                  width: 34,
+                  height: 34,
+                }}
+                onClick={() =>
+                  restoreBuiltinPackage(pack)
+                }
+              >
+                ↺
+              </button>
+            )}
             {!pack.builtin && (
               <button
                 type="button"
@@ -905,7 +971,7 @@ function WordsTab({ packages, setPackages }) {
           }}
           onClick={() => {
             resetManualForm();
-            setView("manual");
+            changeView("manual");
           }}
         >
           <span style={{ fontSize: 20 }} aria-hidden="true">
@@ -929,7 +995,7 @@ function WordsTab({ packages, setPackages }) {
           onClick={() => {
             setParseError("");
             setAiPreview(null);
-            setView("ai");
+            changeView("ai");
           }}
         >
           <span style={{ fontSize: 20 }} aria-hidden="true">

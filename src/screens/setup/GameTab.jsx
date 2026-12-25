@@ -190,6 +190,24 @@ function GameTab({ config, setConfig, playerCount }) {
     randomModes.some((mode) =>
       RANDOM_EXTRA_MODES.includes(mode),
     );
+  const selectedMode = MODES_BY_ID[config.modo];
+  const allImpostorsBlind =
+    !totalRandom &&
+    possibleModes.length > 0 &&
+    possibleModes.every(
+      (mode) =>
+        getRolePlan(config, mode, isRandom)
+          .blindImpostors,
+    );
+  const visibleSettings = SETTING_TOGGLES.filter(
+    (setting) =>
+      setting.key !== "mostrarPista" ||
+      !allImpostorsBlind,
+  );
+  const someRandomModesSkipped =
+    isRandom &&
+    !totalRandom &&
+    possibleModes.length < randomModes.length;
 
   return (
     <div
@@ -202,11 +220,9 @@ function GameTab({ config, setConfig, playerCount }) {
       <div className="card-glass a-fadeUp">
         <p className="lbl">Modo de juego</p>
         <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 8,
-          }}
+          className="mode-grid"
+          role="group"
+          aria-label="Modo de juego"
         >
           {MODES.map((mode) => {
             const selected = config.modo === mode.id;
@@ -223,68 +239,43 @@ function GameTab({ config, setConfig, playerCount }) {
                   }))
                 }
               >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 9,
-                    marginBottom: 3,
-                  }}
-                >
-                  <span style={{ fontSize: 18 }} aria-hidden="true">
+                <span className="mode-card-head">
+                  <span
+                    className="mode-card-ico"
+                    aria-hidden="true"
+                  >
                     {mode.ico}
                   </span>
-                  <span
-                    style={{
-                      fontWeight: 700,
-                      fontSize: 15,
-                      color: selected
-                        ? "var(--a)"
-                        : "var(--ink)",
-                    }}
-                  >
+                  <span className="mode-card-name">
                     {mode.nom}
                   </span>
                   {selected && (
                     <span
-                      className="bdg bdg-a"
-                      style={{
-                        marginLeft: "auto",
-                        fontSize: 10,
-                      }}
+                      className="mode-card-check"
+                      aria-hidden="true"
                     >
-                      ✓ Activo
+                      ✓
                     </span>
                   )}
-                </div>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 13,
-                    color: "var(--ink-2)",
-                    paddingLeft: 27,
-                  }}
-                >
+                </span>
+                <span className="mode-card-desc">
                   {mode.desc}
                 </span>
-                {selected && (
-                  <span
-                    style={{
-                      display: "block",
-                      fontSize: 12,
-                      color: "var(--a)",
-                      paddingLeft: 27,
-                      marginTop: 5,
-                      opacity: 0.85,
-                    }}
-                  >
-                    {mode.det}
-                  </span>
-                )}
               </button>
             );
           })}
         </div>
+        {selectedMode && (
+          <div
+            className="mode-detail"
+            aria-live="polite"
+          >
+            <span aria-hidden="true">
+              {selectedMode.ico}
+            </span>
+            <p>{selectedMode.det}</p>
+          </div>
+        )}
       </div>
 
       {isChaos && (
@@ -296,6 +287,15 @@ function GameTab({ config, setConfig, playerCount }) {
           setConfig={setConfig}
         />
       )}
+      {isChaos &&
+        !config.caosDetective &&
+        !config.caosBlancos &&
+        !config.caosImpostorCiego && (
+          <p className="inline-note">
+            Caos sin roles especiales equivale a Clásico.
+            Activa al menos uno para variar la ronda.
+          </p>
+        )}
 
       {isRandom && (
         <div
@@ -414,6 +414,12 @@ function GameTab({ config, setConfig, playerCount }) {
                       );
                     })}
                   </div>
+                  {someRandomModesSkipped && (
+                    <p className="inline-note">
+                      Los modos que no caben con los jugadores
+                      actuales se omitirán al sortear.
+                    </p>
+                  )}
                 </div>
                 {showRandomRoleOptions && (
                   <>
@@ -609,7 +615,7 @@ function GameTab({ config, setConfig, playerCount }) {
           {!totalRandom && (
             <>
               <div className="sep" />
-              {SETTING_TOGGLES.map((setting) => (
+              {visibleSettings.map((setting) => (
                 <div
                   key={setting.key}
                   className="setting-row"

@@ -5,8 +5,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Backdrop, GhostLogo } from "../components/ui.jsx";
+import { GhostLogo } from "../components/ui.jsx";
 import { ROLE_CONFIG } from "../game/constants.js";
+import { getPlayerLabel } from "../game/rules.js";
 
 const CARD_HEIGHT = 390;
 const SWIPE_THRESHOLD = 45;
@@ -125,7 +126,6 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
   isLast,
   onNext,
   onStartDebate,
-  compact,
 }) {
   const frontRef = useRef(null);
   const backRef = useRef(null);
@@ -295,15 +295,14 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
     <div
       className="screen"
       style={{
-        justifyContent: "center",
         minHeight: "100%",
-        background: "var(--void)",
-        padding: "24px 20px",
+        padding:
+          "calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))",
         overflowX: "hidden",
       }}
     >
-      <Backdrop compact={compact} />
       <div
+        className="centered-stack"
         style={{
           position: "relative",
           zIndex: 1,
@@ -320,7 +319,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
           className="bdg bdg-a a-fadeDown"
           style={{ fontSize: 14, padding: "6px 18px" }}
         >
-          {player.nombre}
+          {getPlayerLabel(player)}
         </span>
 
         <div
@@ -364,7 +363,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
             role="button"
             tabIndex={revealed ? -1 : 0}
             aria-hidden={revealed}
-            aria-label={`${player.nombre}. Desliza hacia arriba o pulsa Intro para ver tu rol.`}
+            aria-label={`${getPlayerLabel(player)}. Desliza hacia arriba o pulsa Intro para ver tu rol.`}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}

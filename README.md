@@ -10,8 +10,20 @@ secreto, todas debaten y, al final, el grupo vota para descubrir al impostor.
 
 ## Descarga
 
-El APK firmado de la versión 1.0.0 está en
-[GitHub Releases](https://github.com/eddydktslorp/Fake-Impostor/releases/tag/v1.0.0).
+El APK firmado de la versión 1.1.0 está en
+[GitHub Releases](https://github.com/eddydktslorp/Fake-Impostor/releases/tag/v1.1.0).
+
+## Novedades de la versión 1.1.0
+
+- Inicio rápido con la configuración guardada y repetición de ronda con un
+  toque.
+- Temporizador en tiempo real que conserva el tiempo restante al volver al
+  debate.
+- Resumen de roles especiales al terminar la partida.
+- Identificadores visibles para nombres personalizados, restauración de
+  paquetes base y una preparación de partida más compacta.
+- Interfaz adaptada a móviles pequeños, tablets y pantallas horizontal.
+- Fondo animado único y renderizado más ligero.
 
 ## Modalidades
 
@@ -76,7 +88,7 @@ es [`builds/apk/`](builds/apk/README.md); los binarios se ignoran en Git.
    - Para publicación, crea un keystore propio y configura la firma release
      desde Android Studio o Gradle.
    - Copia el APK final a `builds/apk/` con un nombre como
-     `Fake-Impostor-v1.0.0.apk`.
+     `Fake-Impostor-v1.1.0.apk`.
 
 Android Studio o la variable de entorno `ANDROID_HOME` deben apuntar al SDK.
 No subas `android/local.properties`, keystores, contraseñas ni

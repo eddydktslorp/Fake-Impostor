@@ -1,5 +1,5 @@
 export const APP_NAME = "Fake Impostor";
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.1.0";
 
 export const STORAGE_KEYS = Object.freeze({
   config: "ei_cfg_v2",

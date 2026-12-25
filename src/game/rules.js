@@ -39,14 +39,21 @@ export const makePlayers = (count) =>
 export const initialFor = (player) => {
   if (player.isDefault) return String(player.id + 1);
   const name = String(player.nombre ?? "").trim();
-  return (name[0] || "?").toUpperCase();
+  const first = Array.from(name)[0] || "?";
+  return first.toLocaleUpperCase("es");
 };
 
-export const cleanText = (value, maxLength) =>
-  String(value ?? "")
+export const getPlayerLabel = (player) =>
+  player.isDefault
+    ? player.nombre
+    : `${player.nombre} #${player.id + 1}`;
+
+export const cleanText = (value, maxLength = 120) => {
+  const text = String(value ?? "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, maxLength);
+    .trim();
+  return Array.from(text).slice(0, maxLength).join("");
+};
 
 export function cleanWords(rawWords) {
   if (!Array.isArray(rawWords)) return [];
