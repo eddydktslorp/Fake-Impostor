@@ -7,35 +7,40 @@ import {
 
 export const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+const UINT32_RANGE = 0x100000000;
+
+const randomUint32 = () => {
+  if (globalThis.crypto?.getRandomValues) {
+    const buffer = new Uint32Array(1);
+    globalThis.crypto.getRandomValues(buffer);
+    return buffer[0];
+  }
+  return Math.floor(Math.random() * UINT32_RANGE);
+};
+
+const randomIndex = (length) => {
+  const limit = Math.floor(UINT32_RANGE / length) * length;
+  let value = randomUint32();
+  while (value >= limit) value = randomUint32();
+  return value % length;
+};
+
+export const randomBool = () => randomIndex(2) === 0;
+
 export const shuffle = (items) => {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randomIndex(i + 1);
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
 };
 
-const shuffledPlayerOrder = (players) => {
-  if (players.length < 2) return [...players];
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    const candidate = shuffle(players);
-    if (
-      candidate.some(
-        (player, index) => player.id !== players[index].id,
-      )
-    ) {
-      return candidate;
-    }
-  }
-  return [...players.slice(1), players[0]];
-};
-
 export const pickRandom = (items) =>
-  items[Math.floor(Math.random() * items.length)];
+  items[randomIndex(items.length)];
 
 export const randomInt = (min, max) =>
-  Math.floor(Math.random() * (max - min + 1)) + min;
+  min + randomIndex(max - min + 1);
 
 export const maxImpostors = (playerCount) =>
   Math.max(1, Math.floor(playerCount * 0.4));
@@ -118,9 +123,9 @@ export function cleanWords(rawWords) {
 export function createPackageId(packages = []) {
   let id;
   do {
-    id = `pkg-${Date.now().toString(36)}-${Math.random()
+    id = `pkg-${Date.now().toString(36)}-${randomUint32()
       .toString(36)
-      .slice(2, 8)}`;
+      .slice(0, 6)}`;
   } while (packages.some((pack) => String(pack.id) === id));
   return id;
 }
@@ -235,13 +240,13 @@ export function buildRound({ players, config, packages }) {
 
   if (totalRandom) {
     effective.numImpostores = randomInt(1, maxImpostors(playerCount));
-    effective.ordenAleatorio = Math.random() < 0.5;
-    effective.mostrarPista = Math.random() < 0.5;
-    effective.ciegoPalabraUnica = Math.random() < 0.5;
-    effective.debateOrdenAleatorio = Math.random() < 0.5;
-    effective.randDetective = Math.random() < 0.5;
-    effective.randBlancos = Math.random() < 0.5;
-    effective.randImpostorCiego = Math.random() < 0.5;
+    effective.ordenAleatorio = randomBool();
+    effective.mostrarPista = randomBool();
+    effective.ciegoPalabraUnica = randomBool();
+    effective.debateOrdenAleatorio = randomBool();
+    effective.randDetective = randomBool();
+    effective.randBlancos = randomBool();
+    effective.randImpostorCiego = randomBool();
   }
 
   const requestedModes = isRandom
@@ -361,10 +366,10 @@ export function buildRound({ players, config, packages }) {
     assignments,
     impostorIds: [...impostorIds],
     revealOrder: effective.ordenAleatorio
-      ? shuffledPlayerOrder(players)
+      ? shuffle(players)
       : [...players],
     debateOrder: effective.debateOrdenAleatorio
-      ? shuffledPlayerOrder(players)
+      ? shuffle(players)
       : [...players],
     debateWasShuffled: Boolean(
       effective.debateOrdenAleatorio,

@@ -22,9 +22,11 @@ El APK firmado de la versión 1.0.0 está en
   debate.
 - El botón o gesto de retroceso ya no permite volver a las tarjetas ni
   reiniciar los roles durante una ronda.
-- Revelado de carta más claro: la palabra no reaparece al soltar.
-- El orden de debate aleatorio siempre cambia el orden cuando hay varios
-  jugadores y se indica en pantalla.
+- Revelado tipo resorte: mantén deslizada la tarjeta para mirar tu rol; al
+  soltarla vuelve a tapar la palabra.
+- El orden de debate aleatorio se sortea de forma uniforme con
+  `crypto.getRandomValues` y se indica en pantalla; como en cualquier sorteo,
+  puede coincidir con el orden base.
 - Resumen de roles especiales al terminar la partida.
 - Identificadores visibles para nombres personalizados, restauración de
   paquetes base y una preparación de partida más compacta.

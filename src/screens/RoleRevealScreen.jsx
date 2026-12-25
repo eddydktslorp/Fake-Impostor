@@ -135,9 +135,11 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
     startY: 0,
     distance: 0,
   });
-  const revealedRef = useRef(false);
+  const hasRevealedRef = useRef(false);
+  const keyboardPeek = useRef(false);
   const revealTimer = useRef(null);
-  const [revealed, setRevealed] = useState(false);
+  const [hasRevealed, setHasRevealed] = useState(false);
+  const [peeking, setPeeking] = useState(false);
   const [showNext, setShowNext] = useState(false);
   const role = ROLE_CONFIG[assignment.rol] ?? ROLE_CONFIG.civil;
 
@@ -148,23 +150,28 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
     [],
   );
 
-  const completeReveal = useCallback(() => {
+  const finishPeek = useCallback((passed) => {
     const front = frontRef.current;
     const back = backRef.current;
-    if (!front || !back || revealedRef.current) return;
-
-    revealedRef.current = true;
-    drag.current.active = false;
-    front.style.transition =
-      "transform .24s cubic-bezier(.22,1,.36,1), opacity .2s ease";
-    front.style.transform = "translateY(-140px)";
-    front.style.opacity = "0";
-    front.style.pointerEvents = "none";
-    front.blur?.();
-    back.style.transition = "opacity .24s ease";
-    back.style.opacity = "1";
-    setRevealed(true);
-    revealTimer.current = setTimeout(() => setShowNext(true), 240);
+    if (front) {
+      front.style.transition =
+        "transform .48s cubic-bezier(.34,1.56,.64,1), opacity .22s ease";
+      front.style.transform = "translateY(0px)";
+      front.style.opacity = "1";
+    }
+    if (back) {
+      back.style.transition = "opacity .22s ease";
+      back.style.opacity = "0";
+    }
+    setPeeking(false);
+    if (!passed || hasRevealedRef.current) return;
+    hasRevealedRef.current = true;
+    setHasRevealed(true);
+    clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(
+      () => setShowNext(true),
+      260,
+    );
   }, []);
 
   const finishDrag = useCallback(
@@ -177,31 +184,15 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
       state.pointerId = null;
       state.distance = 0;
 
-      if (passed) {
-        completeReveal();
-        return;
-      }
-
-      const front = frontRef.current;
-      const back = backRef.current;
-      if (front) {
-        front.style.transition =
-          "transform .24s cubic-bezier(.22,1,.36,1), opacity .18s ease";
-        front.style.transform = "translateY(0px)";
-        front.style.opacity = "1";
-      }
-      if (back) {
-        back.style.transition = "opacity .28s ease";
-        back.style.opacity = revealedRef.current ? "1" : "0";
-      }
+      finishPeek(passed);
     },
-    [completeReveal],
+    [finishPeek],
   );
 
   const handlePointerDown = useCallback((event) => {
     if (
-      revealedRef.current ||
       drag.current.active ||
+      keyboardPeek.current ||
       (event.pointerType === "mouse" && event.button !== 0)
     ) {
       return;
@@ -217,7 +208,11 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
       distance: 0,
     };
     front.style.transition = "none";
+    front.style.transform = "translateY(0px)";
+    front.style.opacity = "1";
     back.style.transition = "none";
+    back.style.opacity = "0";
+    setPeeking(true);
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -238,17 +233,18 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
 
     const front = frontRef.current;
     const back = backRef.current;
+    const progress = Math.min(
+      1,
+      Math.abs(distance) / SWIPE_THRESHOLD,
+    );
     if (front) {
       front.style.transform = `translateY(${distance}px)`;
-      front.style.opacity = "1";
+      front.style.opacity = String(1 - progress);
     }
     if (back) {
-      back.style.opacity = revealedRef.current ? "1" : "0";
+      back.style.opacity = String(progress);
     }
-    if (distance <= -SWIPE_THRESHOLD) {
-      completeReveal();
-    }
-  }, [completeReveal]);
+  }, []);
 
   const handlePointerEnd = useCallback(
     (event) => {
@@ -278,15 +274,48 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
     [finishDrag],
   );
 
+  const startKeyboardPeek = useCallback(() => {
+    if (keyboardPeek.current || drag.current.active) return;
+    const front = frontRef.current;
+    const back = backRef.current;
+    if (!front || !back) return;
+    keyboardPeek.current = true;
+    setPeeking(true);
+    front.style.transition =
+      "transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease";
+    front.style.transform = "translateY(-10px)";
+    front.style.opacity = "0.08";
+    back.style.transition = "opacity .18s ease";
+    back.style.opacity = "1";
+  }, []);
+
+  const endKeyboardPeek = useCallback(() => {
+    if (!keyboardPeek.current) return;
+    keyboardPeek.current = false;
+    finishPeek(true);
+  }, [finishPeek]);
+
   const handleKeyDown = useCallback(
     (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        completeReveal();
-      }
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) startKeyboardPeek();
     },
-    [completeReveal],
+    [startKeyboardPeek],
   );
+
+  const handleKeyUp = useCallback(
+    (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      endKeyboardPeek();
+    },
+    [endKeyboardPeek],
+  );
+
+  const handleBlur = useCallback(() => {
+    if (keyboardPeek.current) endKeyboardPeek();
+  }, [endKeyboardPeek]);
 
   return (
     <div
@@ -327,7 +356,7 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
             ref={backRef}
             className={`rback ${role.bg}`}
             style={{ opacity: 0 }}
-            aria-hidden={!revealed}
+            aria-hidden={!peeking}
           >
             <div className="role-icon">
               {role.ico}
@@ -358,15 +387,17 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
             ref={frontRef}
             className="rface"
             role="button"
-            tabIndex={revealed ? -1 : 0}
-            aria-hidden={revealed}
-            aria-label={`${getPlayerLabel(player)}. Desliza hacia arriba o pulsa Intro para ver tu rol.`}
+            tabIndex={0}
+            aria-hidden={peeking}
+            aria-label={`${getPlayerLabel(player)}. Desliza hacia arriba o mantén pulsada Intro para mirar tu rol. La tarjeta volverá a cubrirlo al soltar.`}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerCancel}
             onLostPointerCapture={handlePointerCancel}
             onKeyDown={handleKeyDown}
+            onKeyUp={handleKeyUp}
+            onBlur={handleBlur}
             style={{
               position: "absolute",
               inset: 0,
@@ -385,13 +416,15 @@ export const RoleRevealScreen = memo(function RoleRevealScreen({
                   marginBottom: 8,
                 }}
               >
-                {player.nombre}
+                {getPlayerLabel(player)}
               </h3>
-              <p style={{ fontSize: 14, color: "var(--ink-2)" }}>
-                Desliza hacia arriba
+              <p style={{ fontSize: 15, color: "var(--ink-2)" }}>
+                Desliza hacia arriba para mirar
               </p>
               <p style={{ fontSize: 13, color: "var(--ink-3)" }}>
-                La tarjeta quedará descubierta
+                {hasRevealed
+                  ? "Puedes deslizar de nuevo cuando quieras"
+                  : "Suelta y la tarjeta volverá a cubrirlo"}
               </p>
             </div>
             <div
