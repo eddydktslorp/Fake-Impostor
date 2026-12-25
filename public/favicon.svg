@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="0" x2="72" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b1645"/>
+      <stop offset="1" stop-color="#04040f"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="20" fill="url(#bg)"/>
+  <path d="M18 44C18 24 28 12 40 12C52 12 62 24 62 44L62 68L54 62L46 68L40 62L34 68L26 62L18 68Z" fill="#7c6dfa"/>
+  <path d="M24 42C24 27 31 17 40 17C49 17 56 27 56 42L56 58L51 54L46 58L40 54L34 58L29 54L24 58Z" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="31" cy="40" rx="5.5" ry="6" fill="#04040f"/>
+  <ellipse cx="32.5" cy="38.5" rx="2" ry="2" fill="#fff" opacity="0.9"/>
+  <ellipse cx="49" cy="40" rx="5.5" ry="6" fill="#04040f"/>
+  <ellipse cx="50.5" cy="38.5" rx="2" ry="2" fill="#fff" opacity="0.9"/>
+  <path d="M34 51Q37 55 40 51Q43 55 46 51" stroke="#04040f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="36" cy="22" rx="7" ry="4" fill="rgba(255,255,255,0.18)"/>
+</svg>
