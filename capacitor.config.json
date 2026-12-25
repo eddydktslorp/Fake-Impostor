@@ -1,5 +1,5 @@
 {
-  "appId": "com.eddydktslorp.elimpostor",
-  "appName": "El Impostor",
+  "appId": "com.eddydktslorp.fakeimpostor",
+  "appName": "Fake Impostor",
   "webDir": "dist"
 }

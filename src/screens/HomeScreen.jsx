@@ -46,7 +46,7 @@ export const HomeScreen = memo(function HomeScreen({
             WebkitTextFillColor: "transparent",
           }}
         >
-          El
+          Fake
           <br />
           <em>Impostor</em>
         </h1>

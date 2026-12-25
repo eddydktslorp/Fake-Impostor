@@ -1,12 +1,17 @@
-# El Impostor
+# Fake Impostor
+
+Copia open source del juego **El Impostor**, adaptada para celulares.
 
 Juego de fiesta para jugar en un solo teléfono: cada persona recibe un rol
 secreto, todas debaten y, al final, el grupo vota para descubrir al impostor.
 
-Hecho con React, Vite y Capacitor para Android. La partida, los jugadores y
-los paquetes de palabras se guardan únicamente en el dispositivo.
+- **Autor:** [eddydktslorp](https://github.com/eddydktslorp)
+- **Repositorio:** [eddydktslorp/Fake-Impostor](https://github.com/eddydktslorp/Fake-Impostor)
 
-**Autor:** [eddydktslorp](https://github.com/eddydktslorp)
+## Descarga
+
+El APK firmado de la versión 1.0.0 está en
+[GitHub Releases](https://github.com/eddydktslorp/Fake-Impostor/releases/tag/v1.0.0).
 
 ## Modalidades
 
@@ -71,7 +76,7 @@ es [`builds/apk/`](builds/apk/README.md); los binarios se ignoran en Git.
    - Para publicación, crea un keystore propio y configura la firma release
      desde Android Studio o Gradle.
    - Copia el APK final a `builds/apk/` con un nombre como
-     `el-impostor-1.8.0-release.apk`.
+     `Fake-Impostor-v1.0.0.apk`.
 
 Android Studio o la variable de entorno `ANDROID_HOME` deben apuntar al SDK.
 No subas `android/local.properties`, keystores, contraseñas ni

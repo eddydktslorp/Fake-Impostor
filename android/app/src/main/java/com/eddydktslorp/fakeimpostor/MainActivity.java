@@ -1,4 +1,4 @@
-package com.eddydktslorp.elimpostor;
+package com.eddydktslorp.fakeimpostor;
 
 import com.getcapacitor.BridgeActivity;
 

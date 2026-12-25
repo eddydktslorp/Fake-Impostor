@@ -1,7 +1,7 @@
 import { LIMITS } from "./constants.js";
 import { cleanText, cleanWords } from "./rules.js";
 
-const AI_PROMPT = `Eres un generador de paquetes de palabras para el juego "El Impostor".
+const AI_PROMPT = `Eres un generador de paquetes de palabras para el juego "Fake Impostor".
 Genera exactamente 8 palabras. Devuelve SOLO JSON válido, sin texto adicional, sin backticks.
 {
   "nombre": "emoji + nombre del tema",

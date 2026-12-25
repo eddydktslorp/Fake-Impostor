@@ -1,11 +1,19 @@
 {
-  "name": "el-impostor",
-  "version": "1.8.0",
+  "name": "fake-impostor",
+  "version": "1.0.0",
   "private": true,
-  "description": "Juego de fiesta para debatir y descubrir al impostor.",
+  "description": "Copia open source del juego El Impostor, adaptada para celulares.",
   "author": "eddydktslorp",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eddydktslorp/Fake-Impostor.git"
+  },
+  "homepage": "https://github.com/eddydktslorp/Fake-Impostor#readme",
+  "bugs": {
+    "url": "https://github.com/eddydktslorp/Fake-Impostor/issues"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
