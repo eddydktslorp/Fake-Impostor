@@ -2,9 +2,9 @@
   "name": "fake-impostor",
   "version": "1.0.0",
   "private": true,
-  "description": "Copia open source del juego El Impostor, adaptada para celulares.",
+  "description": "Copia no oficial del juego El Impostor, adaptada para celulares.",
   "author": "eddydktslorp",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "repository": {
     "type": "git",

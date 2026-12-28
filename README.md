@@ -1,6 +1,6 @@
 # Fake Impostor
 
-Copia open source del juego **El Impostor**, adaptada para celulares.
+Copia no oficial del juego **El Impostor**, adaptada para celulares.
 
 Juego de fiesta para jugar en un solo teléfono: cada persona recibe un rol
 secreto, todas debaten y, al final, el grupo vota para descubrir al impostor.
@@ -135,4 +135,6 @@ No subas `android/local.properties`, keystores, contraseñas ni
 
 ## Licencia
 
-[MIT](LICENSE) © 2026 eddydktslorp.
+© 2026 **eddydktslorp**. El código original de Fake Impostor se distribuye bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Puedes usar, copiar, modificar y redistribuir el proyecto sin coste para fines no comerciales, siempre que conserves el aviso de autoría (`Required Notice`) y la licencia. El uso comercial no está permitido. Es una licencia de código disponible, no una licencia de código abierto aprobada por la OSI.
+
+Las dependencias y recursos de terceros conservan sus propias licencias.
