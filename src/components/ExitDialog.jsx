@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 export function ExitDialog({ onCancel, onConfirm }) {
   useEffect(() => {
@@ -10,7 +11,7 @@ export function ExitDialog({ onCancel, onConfirm }) {
       window.removeEventListener("keydown", handleKeyDown);
   }, [onCancel]);
 
-  return (
+  return createPortal(
     <div className="exit-backdrop" onClick={onCancel}>
       <div
         className="a-pop card-glass exit-dialog"
@@ -64,6 +65,7 @@ export function ExitDialog({ onCancel, onConfirm }) {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -10,23 +10,29 @@ import { Capacitor } from "@capacitor/core";
 import { ExitDialog } from "./components/ExitDialog.jsx";
 import { NoticeDialog } from "./components/NoticeDialog.jsx";
 import { Backdrop } from "./components/ui.jsx";
-import { STORAGE_KEYS } from "./game/constants.js";
 import { buildRound } from "./game/rules.js";
 import {
+  backupFileName,
   loadGameState,
-  writeStorage,
+  serializeBackup,
+  writeGameState,
 } from "./game/storage.js";
+import { useUpdater } from "./hooks/useUpdater.js";
+import { saveFileToDownloads } from "./native/nativeBridge.js";
 import { DebateScreen } from "./screens/DebateScreen.jsx";
 import { HomeScreen } from "./screens/HomeScreen.jsx";
 import { ResultScreen } from "./screens/ResultScreen.jsx";
 import { RoleRevealScreen } from "./screens/RoleRevealScreen.jsx";
 import { SetupScreen } from "./screens/SetupScreen.jsx";
+import { SettingsTab } from "./screens/settings/SettingsTab.jsx";
 import { VoteScreen } from "./screens/VoteScreen.jsx";
+import { StudioProvider } from "./studio/StudioProvider.jsx";
 
 const IS_NATIVE = Capacitor.isNativePlatform();
 
 const BACK_TARGETS = Object.freeze({
   settings: "home",
+  preferences: "home",
   vote: "debate",
   result: "settings",
 });
@@ -67,6 +73,7 @@ export default function App() {
   const [roundNotice, setRoundNotice] = useState(null);
   const [showExit, setShowExit] = useState(false);
   const [deviceProfile] = useState(getDeviceProfile);
+  const updater = useUpdater({ autoCheck: true });
 
   const screenRef = useRef(screen);
   const debateDeadlineRef = useRef(null);
@@ -182,16 +189,8 @@ export default function App() {
   }, [getBackTarget, showBlockedBack]);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.config, config);
-  }, [config]);
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEYS.players, players);
-  }, [players]);
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEYS.packages, packages);
-  }, [packages]);
+    writeGameState({ config, players, packages });
+  }, [config, players, packages]);
 
   const navigateBack = useCallback(() => {
     const current = screenRef.current;
@@ -232,6 +231,34 @@ export default function App() {
     () => setScreen("settings"),
     [],
   );
+
+  const openPreferences = useCallback(
+    () => setScreen("preferences"),
+    [],
+  );
+
+  const handleExportBackup = useCallback(async () => {
+    const now = new Date();
+    const blob = new Blob(
+      [serializeBackup({ config, players, packages }, now)],
+      { type: "application/json" },
+    );
+    return saveFileToDownloads({
+      blob,
+      fileName: backupFileName(now),
+      mimeType: "application/json",
+    });
+  }, [config, players, packages]);
+
+  const handleRestoreBackup = useCallback((restored) => {
+    setConfig(restored.config);
+    setPlayers(restored.players);
+    setPackages(restored.packages);
+    setRound(null);
+    setRevealIndex(0);
+    setVote(null);
+    updateDeadline(null);
+  }, [updateDeadline]);
 
   const quickPlay = useCallback(() => {
     if (!startGame()) openSetup();
@@ -304,19 +331,28 @@ export default function App() {
     : null;
 
   return (
-    <div
-      className={`root${
-        deviceProfile.lowFx ? " low-fx" : ""
-      }`}
-    >
+    <StudioProvider lowFx={deviceProfile.lowFx}>
       <Backdrop compact={deviceProfile.compact} />
 
       {screen === "home" && (
         <HomeScreen
           onPlay={quickPlay}
           onSetup={openSetup}
+          onOpenPreferences={openPreferences}
+          updater={updater}
           config={config}
           playerCount={players.length}
+        />
+      )}
+
+      {screen === "preferences" && (
+        <SettingsTab
+          onBack={handleBackButton}
+          onExportBackup={handleExportBackup}
+          onRestoreBackup={handleRestoreBackup}
+          playerCount={players.length}
+          packageCount={packages.length}
+          updater={updater}
         />
       )}
 
@@ -395,6 +431,6 @@ export default function App() {
           onClose={() => setRoundNotice(null)}
         />
       )}
-    </div>
+    </StudioProvider>
   );
 }

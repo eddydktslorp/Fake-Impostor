@@ -5,13 +5,17 @@ import {
   MODES,
   MODES_BY_ID,
 } from "../game/constants.js";
+import { useStudio } from "../studio/studioTheme.js";
 
 export const HomeScreen = memo(function HomeScreen({
   onPlay,
   onSetup,
+  onOpenPreferences,
+  updater,
   config,
   playerCount,
 }) {
+  const studio = useStudio();
   const currentMode = MODES_BY_ID[config.modo] ?? MODES[0];
   const modeName =
     config.modo === "random" &&
@@ -78,6 +82,15 @@ export const HomeScreen = memo(function HomeScreen({
         >
           Descubre quién miente entre vosotros
         </p>
+        {updater?.release && updater.status !== "up-to-date" && (
+          <button
+            type="button"
+            className="home-update-banner"
+            onClick={onOpenPreferences}
+          >
+            ⬇️ Nueva versión v{updater.release.latestVersion} disponible
+          </button>
+        )}
         <div
           className="a-fadeUp home-modes"
           style={{
@@ -125,10 +138,19 @@ export const HomeScreen = memo(function HomeScreen({
           >
             ⚙️ &nbsp;Configurar partida
           </button>
+          <button
+            type="button"
+            className="btn btn-ghost w100"
+            style={{ fontSize: 16, padding: "14px" }}
+            onClick={onOpenPreferences}
+          >
+            🛠️ &nbsp;Ajustes y apoyo
+          </button>
           <p className="home-meta">
             Partida guardada: {currentMode.ico} {modeName} ·{" "}
             {playerCount} jugadores · {minutes}:{seconds}
           </p>
+          <p className="home-studio-tag">Estudio {studio.name}</p>
         </div>
       </div>
       <div className="version-tag">v{APP_VERSION}</div>
