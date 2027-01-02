@@ -102,7 +102,7 @@ movimiento se reduce si el sistema operativo tiene activada esa preferencia.
   La comprobación depende de que GitHub esté accesible; si hay límite de
   peticiones o no hay red se avisa sin afectar al juego. No hay autoactualización
   silenciosa.
-- **Probado en esta versión:** instalación sobre la v1.0.0 en emulador, consulta
+- **Probado en esta versión:** instalación sobre una build anterior de la v1.1.0 en emulador, consulta
   real de la Release, exportación de respaldo JSON, descarga del QR visible en
   `Descargas/Fake Impostor` y uso de las pantallas de Inicio y Ajustes. Tras
   retirar el autoarranque se comprobó que Ajustes ya no muestra esa opción y que
