@@ -1,0 +1,27 @@
+{
+  "app": "fake-impostor",
+  "schemaVersion": 1,
+  "version": "1.1.0",
+  "publishedAt": "2027-01-02T00:12:27.117Z",
+  "platform": "android",
+  "minSdk": 24,
+  "download": {
+    "name": "Fake-Impostor-v1.1.0.apk",
+    "url": "https://github.com/eddydktslorp/Fake-Impostor/releases/download/v1.1.0/Fake-Impostor-v1.1.0.apk",
+    "mimeType": "application/vnd.android.package-archive",
+    "size": 3827871,
+    "sha256": "8d72b89e51dc0f50bd7afbde0905c0317ccf8228aeaac9202a2d73c4f81fdc67"
+  },
+  "checksum": {
+    "algorithm": "sha256",
+    "name": "Fake-Impostor-v1.1.0.apk.sha256",
+    "url": "https://github.com/eddydktslorp/Fake-Impostor/releases/download/v1.1.0/Fake-Impostor-v1.1.0.apk.sha256",
+    "value": "8d72b89e51dc0f50bd7afbde0905c0317ccf8228aeaac9202a2d73c4f81fdc67"
+  },
+  "releaseUrl": "https://github.com/eddydktslorp/Fake-Impostor/releases/tag/v1.1.0",
+  "releaseNotes": "Actualizador integrado, Ajustes con apoyo y respaldo, migración de datos y mejoras de accesibilidad.",
+  "updatePolicy": {
+    "android": "La app consulta la última release, descarga el APK solo tras confirmación y abre el instalador del sistema; el usuario decide instalar.",
+    "web": "Solo consulta y enlaza la release. La actualización del APK se instala manualmente."
+  }
+}
