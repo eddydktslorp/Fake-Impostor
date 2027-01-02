@@ -1,230 +1,149 @@
-# 🎭 Fake Impostor
+# Fake Impostor: juego de fiesta local para Android
 
-Juego de fiesta **local y sin conexión** para Android: todos reciben una palabra
-secreta salvo quien sea Impostor (no la conoce) o Blanco (recibe una pista
-parecida). En unos minutos de debate, el grupo tiene que descubrir a quién
-señalar… o dejar que los infiltrados se salgan con la suya.
+Fake Impostor es un juego de fiesta **para grupos de 2 a 20 personas**, pensado
+para jugar en un solo teléfono Android sin conexión. Todos reciben una palabra
+secreta menos quien sea Impostor (no la conoce) o Blanco (recibe otra pista);
+el grupo debate en voz alta, vota y descubre el resultado.
 
-> **Proyecto no oficial de fans**, sin afiliación con El Impostor ni con sus
-> creadores. Aquí las palabras, los textos y la interfaz son propios.
+Es un proyecto propio, no oficial y sin relación con El Impostor ni con sus
+creadores. Incluye seis modos (Clásico, Detective, Impostor Ciego, Modo Blanco,
+Caos y Aleatorio), 26 paquetes de palabras y nombres, avatares y paquetes
+personalizados.
 
-- **Versión:** 1.1.0 · **Autor:** [eddydktslorp](https://github.com/eddydktslorp)
-- **Repositorio:** <https://github.com/eddydktslorp/Fake-Impostor>
-- **Última versión:** <https://github.com/eddydktslorp/Fake-Impostor/releases/latest>
-- **Android:** 7.0 o posterior (API 24+), pensado y probado en teléfono vertical.
+## Inicio rápido
 
----
-
-## ✨ Novedades de la v1.1.0
-
-- 🛠️ **Nueva pantalla «Ajustes y apoyo»** con la identidad visual Studio, el QR de apoyo, Ko-fi y la marca de autor enlazada al perfil.
-- 🔄 **Actualizador integrado:** consulta la última publicación oficial de GitHub, muestra las notas, el tamaño del APK y avisa en la pantalla de inicio cuando hay una versión nueva. En Android descarga con el gestor del sistema y abre el instalador; en el navegador abre la publicación oficial.
-- 💾 **Respaldo local:** exporta tus ajustes, jugadores y paquetes personalizados a un JSON e impórtalos cuando quieras.
-- 🗂️ **Guardado v3 más seguro:** un único estado local, migración automática desde las claves anteriores y respaldo interno que se recupera si el guardado principal se daña.
-- 📱 **Experiencia nativa cuidada:** inicio automático opcional y desactivado por defecto en Android, animaciones reducidas cuando el dispositivo lo pide y botón atrás controlado para no salir de la partida por accidente.
-- ✅ **Pruebas automatizadas** de almacenamiento, respaldos y actualizador, además de mayor contraste, áreas táctiles de 44 px y textos accesibles.
-
-> El actualizador **nunca instala nada por su cuenta**: primero consultas, luego confirmas la descarga y Android pide permiso para instalar. La disponibilidad de la verificación automática depende de que GitHub responda desde tu conexión.
-
----
-
-## 🎮 Cómo se juega
-
-1. Elegiste un **modo** y entre 2 y 20 jugadores (con nombres y avatares editables).
-2. La app reparte las cartas: cada jugador ve su rol y su palabra en privado y pulsa **Ya la vi**.
-3. Se debate en voz alta durante el tiempo configurado (o sin límite).
-4. Se vota al sospechoso: se puede votar o pasar. La app revela roles, palabras y quién ganó.
-5. Otra ronda completa con las mismas personas, o de vuelta al inicio.
-
-### Modos disponibles
-
-- **Clásico:** todos comparten la palabra menos los impostores.
-- **Detective:** los impostores reciben una palabra cercana, más difícil de detectar.
-- **Impostor Ciego:** el impostor no recibe ninguna pista.
-- **Con Blanco:** un jugador inocente recibe una pista relacionada y debe pasar por alguien que sí sabe.
-- **Caos:** combina impostores y blancos según la cantidad de jugadores.
-- **Aleatorio:** elige una combinación válida al empezar cada ronda.
-
-Hay **26 paquetes temáticos** (más de 500 palabras) con opción de activarlos o desactivarlos; también puedes crear los tuyos. La configuración de impostores/blancos se ajusta al número de jugadores y se valida para que la partida siempre tenga sentido.
-
-### Ajustes de partida
-
-Duración del debate, orden de revelado, pistas de una palabra y qué variantes entran en los modos Caos y Aleatorio. La interfaz usa el tema **Studio «Impostor Nocturno»** en todas las pantallas; en Ajustes puedes ver su nombre y su paleta, pero esta versión no incluye un editor de temas ni un modo claro. El sistema reduce las animaciones cuando el dispositivo tiene activada esa preferencia de accesibilidad.
-
-### Apoyo voluntario
-
-En **Ajustes → Apoyo voluntario** puedes ampliar el QR de Yape, descargarlo como `Fake-Impostor-QR-apoyo.png` (en Android queda en `Descargas/Fake Impostor`; en el navegador, en tus descargas) o abrir [Ko-fi](https://ko-fi.com/eddydktslorp). El apoyo no desbloquea funciones ni cambia el juego. El QR es local: no se carga desde Internet.
-
----
-
-## 📦 Instalar la app
-
-### Capturas reales de la v1.1.0
-
-Tomadas en un emulador Android (API 34, 1080 × 2400) con el APK release firmado
-de esta versión:
-
-| Inicio | Ajustes y actualizador |
-| --- | --- |
-| ![Inicio de Fake Impostor v1.1.0](docs/screenshots/01-inicio.png) | ![Ajustes con el tema Estudio y el actualizador](docs/screenshots/02-ajustes.png) |
-
-| Apoyo voluntario con QR | Respaldo y segundo plano |
-| --- | --- |
-| ![QR de Yape y botones de apoyo](docs/screenshots/03-apoyo-qr.png) | ![Respaldo exportado y apertura automática](docs/screenshots/04-respaldo-y-sistema.png) |
-
-### Descarga e instalación
-
-1. Entra en [Releases](https://github.com/eddydktslorp/Fake-Impostor/releases/latest).
-2. Descarga `Fake-Impostor-v1.1.0.apk` y opcionalmente su `*.apk.sha256` para comprobar la integridad.
-3. Android puede pedir permitir la instalación de orígenes desconocidos para el navegador o gestor de archivos. Eso es normal en un APK fuera de Google Play; concede el permiso solo si confías en la fuente.
-4. Si ya tienes la v1.0.0 firmada por el mismo autor, instala encima: la actualización conserva tus datos locales.
-
-El APK publicado está firmado con una clave propia **no incluida en el repositorio**; por eso las actualizaciones oficiales mantienen la misma identidad de firma. Comprueba siempre que la descarga viene de una publicación de `eddydktslorp/Fake-Impostor`.
-
----
-
-## 🛠️ Desarrollo
-
-### Requisitos
-
-- **Node.js 22.12 o superior** (probado con Node 24).
-- **Android Studio** reciente con **Android SDK 36** (compile/target) y **JDK 21** para compilar el módulo Android.
-- Windows, macOS o Linux; el proyecto usa npm.
-
-> **Nota sobre JDK:** usa JDK 21 para Gradle. Algunas instalaciones recientes de
-> Android Studio incluyen como runtime integrado un JDK más nuevo que Gradle
-> 8.14 todavía no puede analizar; en ese caso define `JAVA_HOME` apuntando a un
-> JDK 21 (por ejemplo, el descargado por Gradle en `~/.gradle/jdks/`) y
-> `ANDROID_HOME`/`ANDROID_SDK_ROOT` a tu SDK antes de compilar. No hace falta
-> modificar la configuración de Android Studio.
+Para desarrollar o ejecutar la interfaz web local:
 
 ```bash
 npm ci
-npm run dev        # servidor local con recarga (Vite)
-npm test           # pruebas unitarias del núcleo
+npm run dev        # servidor Vite con recarga
+npm test           # 16 pruebas unitarias del núcleo, respaldos y actualizador
 npm run lint       # ESLint
-npm run build      # construye la web en dist/
-npm run preview    # sirve la build web
+npm run build      # compila la interfaz en dist/
 ```
 
-### Compilar y firmar el APK
+Para usar la app en Android, descarga el APK de la
+[última Release](https://github.com/eddydktslorp/Fake-Impostor/releases/latest)
+o instala el que hayas compilado:
 
 ```bash
-npm run android:sync   # build web + cap sync android
-npm run android:apk    # sync + gradlew assembleRelease
+adb install -r builds/apk/Fake-Impostor-v1.1.0.apk
 ```
 
-El resultado queda en `android/app/build/outputs/apk/release/app-release.apk`.
-La firma se configura **fuera de Git**:
+La primera vez que la app se abre no pide permisos. Para actualizar desde una
+versión anterior con la misma firma basta instalarla encima; tus datos locales se
+conservan. Si vienes de otra firma, Android pedirá desinstalar primero y se
+perderán los datos no exportados.
 
-- Variables de entorno `FAKE_IMPOSTOR_KEYSTORE`, `FAKE_IMPOSTOR_KEYSTORE_PASSWORD`,
-  `FAKE_IMPOSTOR_KEY_ALIAS` y `FAKE_IMPOSTOR_KEY_PASSWORD`; o
-- el archivo local `~/.android/fake-impostor-release/signing.properties` (mismas
-  claves que `keystore.properties` en Android: `storeFile`, `storePassword`,
-  `keyAlias`, `keyPassword`). Consulta `android/app/build.gradle` para los nombres
-  exactos de las propiedades.
+## Requisitos
 
-**Nunca subas** `.jks`, `.keystore`, `keystore.properties` ni contraseñas: el
-`.gitignore` bloquea esos archivos y las claves viven fuera del proyecto. Los
-APK se ignoran en Git; las versiones publicadas se adjuntan como artefactos de
-cada Release.
+- **Para usar el APK:** Android 7.0 o posterior (API 24+) y un teléfono o
+  emulador. La versión 1.1.0 se comprobó en un emulador API 34.
+- **Para desarrollar la web:** Node.js 22.12 o superior (probado con Node 24).
+- **Para compilar Android:** Android Studio con Android SDK 36
+  (`compileSdk`/`targetSdk`) y **JDK 21** para Gradle. En Windows se usó
+  `gradlew.bat`; la configuración de Gradle también funciona en macOS y Linux.
+- Las claves de firma release viven fuera del repositorio; consulta la guía de
+  compilación.
 
-### Copiar el APK a builds y generar metadatos de la actualización
+## Compilación
+
+La guía completa está en [docs/COMPILACION.md](docs/COMPILACION.md): requisitos
+de JDK y SDK, firma local, compilación del APK, generación de SHA-256 y
+metadatos del actualizador, y publicación de activos.
+
+Resumen de comandos:
 
 ```bash
-cp android/app/build/outputs/apk/release/app-release.apk builds/apk/Fake-Impostor-v1.1.0.apk
-npm run updater:metadata
+npm run android:sync   # npm run build + cap sync android
+npm run android:apk    # sincroniza y ejecuta gradlew.bat assembleRelease
 ```
 
-El script `scripts/updater-metadata.mjs` calcula tamaño y SHA-256 del APK de
-`builds/apk/`, escribe `builds/apk/Fake-Impostor-v1.1.0.apk.sha256` y genera
-`builds/apk/updater.json` con la URL oficial de descarga. Ese JSON es un
-artefacto informativo: la app consulta directamente la API de Releases de GitHub,
-por lo que no depende de un servicio alojado en el repositorio.
+El APK resultante queda en `android/app/build/outputs/apk/release/app-release.apk`
+y se ignora en Git. La guía explica cómo copiarlo a `builds/apk/`, ejecutar
+`npm run updater:metadata` y firmar sin versionar credenciales.
 
-### Estructura del proyecto
+## Capturas de uso
 
-```
-src/
-  App.jsx                 flujo de pantallas y estado de la aplicación
-  game/                   reglas, contenido, almacenamiento y lógica del actualizador
-  hooks/useUpdater.js     consulta, descarga e instalación (con confirmación)
-  native/nativeBridge.js  puente Capacitor + descarga web
-  screens/                Inicio, Preparación, Reparto, Debate, Votación, Resultado
-  screens/settings/       Ajustes, respaldo, apoyo y actualizaciones
-  studio/                 tema y proveedor visual «Estudio»
-  components/             UI y diálogos accesibles
-  assets/                 recursos locales (QR de apoyo)
-android/                  proyecto Capacitor con plugin nativo UpdateManager
-  app/src/main/java/.../UpdateManagerPlugin.java
-  app/src/main/java/.../AutoStartReceiver.java
-scripts/updater-metadata.mjs
-tests/                    pruebas con node:test
-builds/apk/               APK y metadatos locales (binarios ignorados por Git)
-```
+Tomadas en un emulador Android API 34 (1080 × 2400) con el APK release v1.1.0.
+Los nombres de jugador son los ficticios que crea la app.
 
-### Arquitectura y criterios de calidad
+| Inicio | Ajustes y actualizador |
+| --- | --- |
+| ![Pantalla de inicio de Fake Impostor v1.1.0 con los botones Jugar, Configurar partida y Ajustes y apoyo](docs/screenshots/01-inicio.png) | ![Ajustes con el sistema Estudio visible, versión 1.1.0 y estado del actualizador](docs/screenshots/02-ajustes.png) |
 
-- **Sin backend propio:** React + Vite + Capacitor. El núcleo del juego es
-  JavaScript independiente de la UI y se puede probar con Node.
-- **Offline primero:** jugar, guardar, importar/exportar respaldos y cambiar de
-  tema funciona sin red. La red solo se usa para las novedades del actualizador.
-- **Seguro por defecto:** el actualizador valida versiones, ignora borradores y
-  prerrequisitos inestables, acepta únicamente assets del repositorio oficial y
-  no descarga automáticamente. Los respaldos se validan antes de reemplazar datos.
-- **Accesible y honesto:** encabezados y diálogos con roles/etiquetas, foco
-  visible, objetivos táctiles de 44 px, respeto por `prefers-reduced-motion` y
-  avisos claros de que no hay compras ni recompensas por apoyar al proyecto.
+| Apoyo en Ajustes con QR descargable | Respaldo exportado y autoarranque |
+| --- | --- |
+| ![Ajustes con el QR de Yape, botón Descargar QR, Ko-fi y marca de autoría Por eddydktslorp](docs/screenshots/03-apoyo-qr.png) | ![Aviso de respaldo JSON exportado y opción Abrir al iniciar el dispositivo](docs/screenshots/04-respaldo-y-sistema.png) |
 
-### Verificación de la v1.1.0
+## Cómo se juega
 
-- `npm test`: 16 pruebas aprobadas (almacenamiento y migración, respaldo,
-  versiones, URL oficiales y errores del actualizador).
-- `npm run lint` sin errores y `npm run build` correcto.
-- APK release instalado con `adb install -r` sobre el emulador; inicio, Ajustes,
-  exportación de respaldo JSON, descarga del QR y cambio de apertura automática
-  comprobados en la app real.
-- **No probado en esta versión:** descarga e instalación de una actualización
-  desde GitHub (el APK v1.1.0 es la versión más reciente en ese momento) ni el
-  diálogo nativo de restauración de archivos. La lógica asociada sí tiene
-  cobertura unitaria. El rendimiento en un dispositivo físico puede variar.
+1. Elige modo y jugadores en **Configurar partida**; también puedes activar o
+   editar paquetes de palabras.
+2. Cada jugador ve en privado su rol y su palabra y pulsa **Ya la vi**.
+3. El grupo debate durante el tiempo elegido (o sin límite) y vota o pasa.
+4. La app revela roles, palabras y resultado. Puedes jugar otra ronda con las
+   mismas personas.
 
----
+La interfaz usa el sistema de diseño **Studio «Impostor Nocturno»** en todas las
+pantallas. En Ajustes se muestra su nombre, la paleta y el estado activo; esta
+versión tiene un solo tema y no incluye editor de temas ni modo claro. El
+movimiento se reduce si el sistema operativo tiene activada esa preferencia.
 
-## 🔐 Privacidad y permisos
+## Límites y comportamiento de la actualización
 
-La app **no tiene cuentas, anuncios, analítica ni rastreadores de terceros**.
-Tus partidas, nombres y paquetes se guardan solo en el almacenamiento local del
-dispositivo; los respaldos se generan cuando tú lo pides y se guardan donde elijas.
+- **Dónde funciona:** la entrega oficial es el APK Android. La interfaz web sirve
+  para desarrollo y vista previa; no se publica como PWA ni como app de
+  escritorio. En navegador, la consulta de versión enlaza la Release, pero el APK
+  se descarga e instala manualmente.
+- **Actualizador:** en Android la app consulta la API pública de GitHub, avisa
+  cuando hay una versión más nueva, muestra notas y tamaño y **solo descarga tras
+  tu confirmación**; después abre el instalador del sistema y tú decides instalar.
+  La comprobación depende de que GitHub esté accesible; si hay límite de
+  peticiones o no hay red se avisa sin afectar al juego. No hay autoactualización
+  silenciosa.
+- **Probado en esta versión:** instalación sobre la v1.0.0 en emulador, consulta
+  real de la Release, exportación de respaldo JSON, descarga del QR visible en
+  `Descargas/Fake Impostor`, cambio del interruptor de autoarranque y uso de las
+  pantallas de Inicio y Ajustes. No se probó en teléfono físico.
+- **No verificado en esta versión:** la descarga y el diálogo de instalación de
+  una versión posterior desde GitHub (v1.1.0 ya era la más reciente al cerrar la
+  entrega), el selector nativo de importación de respaldos ni el arranque real
+  tras reiniciar el teléfono. La lógica asociada tiene pruebas unitarias.
+- **Autoarranque:** es opcional, está desactivado por defecto y no mantiene un
+  servicio en segundo plano. Android 10 o superior y algunos fabricantes pueden
+  impedir que una app se abra sola al arrancar, y el ahorro de batería puede
+  detener procesos en segundo plano. Si se activa, la app abre la pantalla de
+  inicio al encender el dispositivo; no promete disponibilidad permanente.
+- **Datos:** partidas, jugadores, paquetes y configuración se guardan solo en el
+  dispositivo. La app migra el formato anterior, guarda un respaldo interno y
+  permite exportar/importar JSON; desinstalar borra los datos locales, así que
+  exporta antes tu respaldo. Más detalles en [Privacidad y permisos](#privacidad-y-permisos).
 
-Con autorización o al consultar actualizaciones, la app hace peticiones a
-`https://api.github.com/repos/eddydktslorp/Fake-Impostor/releases/latest` y, si
-decides descargar, al dominio `github.com`. Como cualquier petición HTTPS, GitHub
-recibe tu dirección IP y datos técnicos de conexión bajo su propia política de
-privacidad (`https://docs.github.com/site-policy/privacy-policies`). Si hay
-límite de peticiones o no hay conexión, la app simplemente avisa que no pudo
-consultar y **no afecta al juego**.
+## Privacidad y permisos
 
-Permisos Android declarados: `INTERNET` para consultar o descargar
-actualizaciones, `REQUEST_INSTALL_PACKAGES` para abrir el instalador cuando tú lo
-pides (Android muestra entonces su propio permiso de “instalar apps
-desconocidas”), `RECEIVE_BOOT_COMPLETED` para el inicio automático opcional y
-`WRITE_EXTERNAL_STORAGE` solo en Android 9 o anterior cuando exportas un archivo
-a Descargas. La app no pide ninguno de estos permisos al abrirse. Navegar por
-GitHub, decidir si instalas la descarga y conceder permisos del sistema queda de
-tu lado.
+Sin cuentas, anuncios, analítica ni rastreadores. Las únicas salidas de red son
+la consulta y descarga de la Release oficial en
+`https://api.github.com/repos/eddydktslorp/Fake-Impostor/releases/latest` y
+`https://github.com/eddydktslorp/Fake-Impostor/...` cuando el actualizador
+corresponde; como toda conexión HTTPS, GitHub ve tu IP y datos técnicos bajo su
+política de privacidad. El código de juego, los respaldos y el QR son locales.
 
-El QR de apoyo es una imagen local de `src/assets/apoyo-qr.png`; no se carga desde
-un servidor remoto. El texto de apoyo es voluntario: la app no cobra ni restringe
-funciones por donaciones.
+Permisos declarados en Android: `INTERNET` para consultar/descargar la
+actualización; `REQUEST_INSTALL_PACKAGES` para que el instalador del sistema
+pueda pedir permiso al instalar; `RECEIVE_BOOT_COMPLETED` para el autoarranque
+opcional; y `WRITE_EXTERNAL_STORAGE` solo en Android 9 o anterior al exportar a
+Descargas. Ninguno se solicita al abrir la app: el instalador y el permiso de
+orígenes desconocidos son acciones del sistema que decides tú.
 
----
+## Autoría y licencia
 
-## Licencia
+Creado y mantenido por [eddydktslorp](https://github.com/eddydktslorp). La marca
+visible en Ajustes («Por eddydktslorp») enlaza a ese perfil. El código está
+distribuido bajo **PolyForm Noncommercial License 1.0.0**: puedes usar, estudiar
+y compartir el proyecto con fines no comerciales y respetando la atribución;
+consulta el texto completo en [LICENSE](LICENSE). © 2027 eddydktslorp.
 
-Distribuida bajo **PolyForm Noncommercial License 1.0.0**. Puedes usar, estudiar
-y compartir el proyecto con fines no comerciales respetando la atribución; la
-licencia no concede derechos sobre la marca ni obliga a que los proyectos
-derivados mantengan el mismo nombre. Consulta el texto completo en [LICENSE](LICENSE).
+## Apoyo
 
-© 2027 eddydktslorp.
+Este proyecto es libre y no comercial. Si te sirve, puedes apoyar su desarrollo en [Ko-fi](https://ko-fi.com/eddydktslorp) o con [Yape (QR)](https://raw.githubusercontent.com/eddydktslorp/Fake-Impostor/main/src/assets/apoyo-qr.png).

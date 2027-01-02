@@ -50,5 +50,9 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <meta-data
+            android:name="com.eddydktslorp.author"
+            android:value="${appAuthor}" />
+
     </application>
 </manifest>

@@ -660,7 +660,7 @@ export const SettingsTab = memo(function SettingsTab({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Hecho por eddydktslorp · Licencia PolyForm Noncommercial 1.0.0
+              Por eddydktslorp · Licencia PolyForm Noncommercial 1.0.0
             </a>
           </section>
         </div>
