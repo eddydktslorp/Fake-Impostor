@@ -1,13 +1,11 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import apoyoQr from "../../assets/apoyo-qr.png";
 import { APP_VERSION } from "../../game/constants.js";
 import { parseBackup } from "../../game/storage.js";
 import { formatBytes } from "../../game/updater.js";
 import {
-  getAutoStart,
   isNativeAndroid,
   saveFileToDownloads,
-  setAutoStart,
 } from "../../native/nativeBridge.js";
 import { useStudio } from "../../studio/studioTheme.js";
 
@@ -50,27 +48,9 @@ export const SettingsTab = memo(function SettingsTab({
   const [exporting, setExporting] = useState(false);
   const [backupStatus, setBackupStatus] = useState(null);
   const [pendingRestore, setPendingRestore] = useState(null);
-  const [autoStart, setAutoStartState] = useState(false);
-  const [autoStartBusy, setAutoStartBusy] = useState(false);
-  const [autoStartError, setAutoStartError] = useState(null);
   const [qrDownloading, setQrDownloading] = useState(false);
   const [qrStatus, setQrStatus] = useState(null);
   const fileInputRef = useRef(null);
-
-  useEffect(() => {
-    let active = true;
-    if (!native) return undefined;
-    getAutoStart()
-      .then((result) => {
-        if (active) setAutoStartState(Boolean(result?.enabled));
-      })
-      .catch(() => {
-        if (active) setAutoStartError("No se pudo leer esta preferencia.");
-      });
-    return () => {
-      active = false;
-    };
-  }, [native]);
 
   const handleExport = async () => {
     if (exporting) return;
@@ -140,21 +120,6 @@ export const SettingsTab = memo(function SettingsTab({
         tone: "bad",
         text: "No se pudo aplicar el respaldo. Tus datos actuales siguen intactos.",
       });
-    }
-  };
-
-  const toggleAutoStart = async () => {
-    if (!native || autoStartBusy) return;
-    const next = !autoStart;
-    setAutoStartBusy(true);
-    setAutoStartError(null);
-    try {
-      const result = await setAutoStart(next);
-      setAutoStartState(Boolean(result?.enabled));
-    } catch {
-      setAutoStartError("No se pudo cambiar el inicio automático.");
-    } finally {
-      setAutoStartBusy(false);
     }
   };
 
@@ -541,52 +506,6 @@ export const SettingsTab = memo(function SettingsTab({
                 </div>
               </div>
             )}
-          </section>
-
-          <section className="pref-card" aria-labelledby="pref-system-title">
-            <div className="pref-head">
-              <span className="pref-ico" aria-hidden="true">
-                📱
-              </span>
-              <div>
-                <h3 id="pref-system-title">Sistema</h3>
-                <p className="pref-sub">Inicio automático en Android</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={native && autoStart}
-              className={`pref-toggle-row${native ? "" : " is-disabled"}`}
-              onClick={toggleAutoStart}
-              disabled={!native || autoStartBusy}
-            >
-              <span>
-                <strong>Abrir al iniciar el dispositivo</strong>
-                <small>
-                  {native
-                    ? "Se aplica la próxima vez que se encienda el teléfono."
-                    : "Disponible solo en la app para Android."}
-                </small>
-              </span>
-              <span
-                className={`pref-switch${autoStart ? " on" : ""}`}
-                aria-hidden="true"
-              >
-                <span />
-              </span>
-            </button>
-            {autoStartError && (
-              <p className="pref-status bad" role="alert">
-                {autoStartError}
-              </p>
-            )}
-            <p className="pref-footnote">
-              En Android 10 o superior, y según el fabricante, el sistema
-              puede bloquear la apertura automática tras el arranque. Si
-              ocurre, abrí Fake Impostor manualmente; tus datos siguen
-              guardados.
-            </p>
           </section>
 
           <section

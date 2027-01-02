@@ -211,7 +211,6 @@
   background: linear-gradient(130deg, #8c7eff, #bd7bff);
 }
 .pref-btn:focus-visible,
-.pref-toggle-row:focus-visible,
 .pref-qr-wrap:focus-visible,
 .btn-sq:focus-visible,
 .home-update-banner:focus-visible {
@@ -267,54 +266,6 @@
 }
 .pref-confirm strong {
   color: #fff3d6;
-}
-.pref-toggle-row {
-  width: 100%;
-  min-height: 52px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 1px solid var(--studio-border);
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--studio-ink);
-  font-family: var(--studio-font-body);
-  text-align: left;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.pref-toggle-row.is-disabled,
-.pref-toggle-row:disabled {
-  opacity: 0.62;
-  cursor: not-allowed;
-}
-.pref-switch {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: 50px;
-  height: 28px;
-  border-radius: 14px;
-  flex-shrink: 0;
-  background: var(--studio-high);
-  border: 1px solid var(--studio-border-strong);
-  transition: background 0.2s ease;
-}
-.pref-switch span {
-  position: absolute;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.pref-switch.on {
-  background: var(--studio-accent);
-  border-color: transparent;
-  box-shadow: var(--studio-glow-accent);
-}
-.pref-switch.on span {
-  transform: translateX(22px);
 }
 .pref-support {
   align-items: stretch;
@@ -383,8 +334,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pref-btn,
-  .pref-switch,
-  .pref-switch span,
   .pref-qr-wrap {
     transition: none;
   }

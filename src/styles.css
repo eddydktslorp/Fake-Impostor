@@ -116,9 +116,6 @@ body{min-width:320px;}
 .pref-status.info{background:rgba(124,109,250,.12);border-color:rgba(124,109,250,.32);color:#d6d0ff;}
 .pref-progress{height:8px;border-radius:6px;background:var(--studio-high,var(--high));overflow:hidden;}
 .pref-progress span{display:block;height:100%;border-radius:6px;background:var(--studio-gradient-accent,linear-gradient(130deg,var(--a),var(--a2)));transition:width .25s linear;}
-.pref-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;}
-.pref-toggle-row strong{display:block;font-size:14px;color:var(--studio-ink,var(--ink));}
-.pref-toggle-row small{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--studio-ink-muted,var(--ink-2));}
 .pref-qr-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--studio-border,var(--line));}
 .pref-qr{width:116px;height:116px;border-radius:14px;object-fit:contain;background:#fff;padding:5px;flex-shrink:0;}
 .pref-qr-actions{min-width:0;flex:1 1 130px;}

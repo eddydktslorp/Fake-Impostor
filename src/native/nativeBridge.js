@@ -30,16 +30,6 @@ export async function installDownloadedUpdate({ downloadId, fileName }) {
   return UpdateManager.installUpdate({ downloadId, fileName });
 }
 
-export async function setAutoStart(enabled) {
-  requireAndroid();
-  return UpdateManager.setAutoStart({ enabled: Boolean(enabled) });
-}
-
-export async function getAutoStart() {
-  if (!isNativeAndroid()) return { enabled: false };
-  return UpdateManager.getAutoStart();
-}
-
 export function blobToBase64(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

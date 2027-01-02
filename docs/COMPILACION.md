@@ -96,9 +96,9 @@ código de versión y el nombre de versión se mantienen juntos en
 `android/app/build.gradle` (`versionCode 2`, `versionName "1.1.0"`), y
 `package.json` y `APP_VERSION` en `src/game/constants.js` deben coincidir.
 El plugin nativo `UpdateManagerPlugin.java` implementa el guardado de QR y
-respaldos, la descarga del APK y la apertura del instalador; `AutoStartReceiver`
-atiende el arranque opcional. La firma y el número de versión del APK se pueden
-comprobar con:
+respaldos, la descarga del APK y la apertura del instalador. La app no incluye
+autoarranque ni receptor de `BOOT_COMPLETED`. La firma y el número de versión del
+APK se pueden comprobar con:
 
 ```bash
 apksigner verify --print-certs android/app/build/outputs/apk/release/app-release.apk
@@ -154,7 +154,7 @@ curl -sS https://api.github.com/repos/eddydktslorp/Fake-Impostor/releases/latest
 Verifica `tag_name`, `draft: false`, `prerelease: false`, los nombres y tamaños
 de `assets`, y que el SHA-256 calculado sobre el APK descargado coincide con el
 `.sha256`, con `updater.json` y con el APK local. En v1.1.0 el SHA-256 publicado
-es `4040a1a97cdd6fdb26800266dfa29d3d985c4e5458d4e47f1def8b46a9ab23bd`; si
+es `8bcdfc8d5e6505bef90ecbb0a86ee659bb30484405763073d1fdd0d62b15069e`; si
 reemplazas la versión, actualiza también este texto y el README.
 
 No hay despliegue automático a Google Play: la entrega oficial es la Release de

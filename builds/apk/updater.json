@@ -2,21 +2,21 @@
   "app": "fake-impostor",
   "schemaVersion": 1,
   "version": "1.1.0",
-  "publishedAt": "2027-01-02T00:26:53.537Z",
+  "publishedAt": "2027-01-02T03:10:10.437Z",
   "platform": "android",
   "minSdk": 24,
   "download": {
     "name": "Fake-Impostor-v1.1.0.apk",
     "url": "https://github.com/eddydktslorp/Fake-Impostor/releases/download/v1.1.0/Fake-Impostor-v1.1.0.apk",
     "mimeType": "application/vnd.android.package-archive",
-    "size": 3827907,
-    "sha256": "4040a1a97cdd6fdb26800266dfa29d3d985c4e5458d4e47f1def8b46a9ab23bd"
+    "size": 3826887,
+    "sha256": "8bcdfc8d5e6505bef90ecbb0a86ee659bb30484405763073d1fdd0d62b15069e"
   },
   "checksum": {
     "algorithm": "sha256",
     "name": "Fake-Impostor-v1.1.0.apk.sha256",
     "url": "https://github.com/eddydktslorp/Fake-Impostor/releases/download/v1.1.0/Fake-Impostor-v1.1.0.apk.sha256",
-    "value": "4040a1a97cdd6fdb26800266dfa29d3d985c4e5458d4e47f1def8b46a9ab23bd"
+    "value": "8bcdfc8d5e6505bef90ecbb0a86ee659bb30484405763073d1fdd0d62b15069e"
   },
   "releaseUrl": "https://github.com/eddydktslorp/Fake-Impostor/releases/tag/v1.1.0",
   "releaseNotes": "Actualizador integrado, Ajustes con apoyo y respaldo, migración de datos y mejoras de accesibilidad.",

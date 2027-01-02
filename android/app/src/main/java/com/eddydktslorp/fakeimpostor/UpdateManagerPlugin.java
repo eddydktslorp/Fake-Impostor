@@ -7,7 +7,6 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
@@ -41,15 +40,9 @@ import java.io.OutputStream;
 )
 public class UpdateManagerPlugin extends Plugin {
 
-    private static final String PREFS = "fake_impostor_prefs";
-    private static final String AUTO_START_KEY = "auto_start_enabled";
     private static final String APK_MIME = "application/vnd.android.package-archive";
     private static final String DOWNLOAD_PREFIX =
         "https://github.com/eddydktslorp/Fake-Impostor/releases/download/";
-
-    private SharedPreferences preferences() {
-        return getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-    }
 
     private String safeFileName(String raw, String fallback, String extension) {
         String name = raw == null ? "" : raw.trim();
@@ -365,23 +358,4 @@ public class UpdateManagerPlugin extends Plugin {
         call.resolve(result);
     }
 
-    @PluginMethod
-    public void setAutoStart(PluginCall call) {
-        Boolean enabled = call.getBoolean("enabled");
-        if (enabled == null) {
-            call.reject("Falta indicar si el inicio automático queda activado.");
-            return;
-        }
-        preferences().edit().putBoolean(AUTO_START_KEY, enabled).apply();
-        JSObject result = new JSObject();
-        result.put("enabled", enabled);
-        call.resolve(result);
-    }
-
-    @PluginMethod
-    public void getAutoStart(PluginCall call) {
-        JSObject result = new JSObject();
-        result.put("enabled", preferences().getBoolean(AUTO_START_KEY, false));
-        call.resolve(result);
-    }
 }

@@ -72,9 +72,9 @@ Los nombres de jugador son los ficticios que crea la app.
 | --- | --- |
 | ![Pantalla de inicio de Fake Impostor v1.1.0 con los botones Jugar, Configurar partida y Ajustes y apoyo](docs/screenshots/01-inicio.png) | ![Ajustes con el sistema Estudio visible, versión 1.1.0 y estado del actualizador](docs/screenshots/02-ajustes.png) |
 
-| Apoyo en Ajustes con QR descargable | Respaldo exportado y autoarranque |
+| Apoyo en Ajustes con QR descargable | Respaldo de datos exportado |
 | --- | --- |
-| ![Ajustes con el QR de Yape, botón Descargar QR, Ko-fi y marca de autoría Por eddydktslorp](docs/screenshots/03-apoyo-qr.png) | ![Aviso de respaldo JSON exportado y opción Abrir al iniciar el dispositivo](docs/screenshots/04-respaldo-y-sistema.png) |
+| ![Ajustes con el QR de Yape, botón Descargar QR, Ko-fi y marca de autoría Por eddydktslorp](docs/screenshots/03-apoyo-qr.png) | ![Ajustes con el botón Restaurar desde archivo y el aviso de respaldo JSON exportado](docs/screenshots/04-respaldo.png) |
 
 ## Cómo se juega
 
@@ -104,17 +104,14 @@ movimiento se reduce si el sistema operativo tiene activada esa preferencia.
   silenciosa.
 - **Probado en esta versión:** instalación sobre la v1.0.0 en emulador, consulta
   real de la Release, exportación de respaldo JSON, descarga del QR visible en
-  `Descargas/Fake Impostor`, cambio del interruptor de autoarranque y uso de las
-  pantallas de Inicio y Ajustes. No se probó en teléfono físico.
+  `Descargas/Fake Impostor` y uso de las pantallas de Inicio y Ajustes. Tras
+  retirar el autoarranque se comprobó que Ajustes ya no muestra esa opción y que
+  el APK no declara `RECEIVE_BOOT_COMPLETED` ni un receptor de arranque. No se
+  probó en teléfono físico.
 - **No verificado en esta versión:** la descarga y el diálogo de instalación de
   una versión posterior desde GitHub (v1.1.0 ya era la más reciente al cerrar la
-  entrega), el selector nativo de importación de respaldos ni el arranque real
-  tras reiniciar el teléfono. La lógica asociada tiene pruebas unitarias.
-- **Autoarranque:** es opcional, está desactivado por defecto y no mantiene un
-  servicio en segundo plano. Android 10 o superior y algunos fabricantes pueden
-  impedir que una app se abra sola al arrancar, y el ahorro de batería puede
-  detener procesos en segundo plano. Si se activa, la app abre la pantalla de
-  inicio al encender el dispositivo; no promete disponibilidad permanente.
+  entrega) ni el selector nativo de importación de respaldos. La lógica asociada
+  tiene pruebas unitarias.
 - **Datos:** partidas, jugadores, paquetes y configuración se guardan solo en el
   dispositivo. La app migra el formato anterior, guarda un respaldo interno y
   permite exportar/importar JSON; desinstalar borra los datos locales, así que
@@ -131,10 +128,11 @@ política de privacidad. El código de juego, los respaldos y el QR son locales.
 
 Permisos declarados en Android: `INTERNET` para consultar/descargar la
 actualización; `REQUEST_INSTALL_PACKAGES` para que el instalador del sistema
-pueda pedir permiso al instalar; `RECEIVE_BOOT_COMPLETED` para el autoarranque
-opcional; y `WRITE_EXTERNAL_STORAGE` solo en Android 9 o anterior al exportar a
-Descargas. Ninguno se solicita al abrir la app: el instalador y el permiso de
-orígenes desconocidos son acciones del sistema que decides tú.
+pueda pedir permiso al instalar; y `WRITE_EXTERNAL_STORAGE` solo en Android 9 o
+anterior al exportar a Descargas. La app no declara `RECEIVE_BOOT_COMPLETED` ni
+se inicia automáticamente al encender el dispositivo. Ningún permiso se solicita
+al abrir la app: el instalador y el permiso de orígenes desconocidos son
+acciones del sistema que decides tú.
 
 ## Autoría y licencia
 
