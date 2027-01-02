@@ -147,3 +147,5 @@ consulta el texto completo en [LICENSE](LICENSE). © 2027 eddydktslorp.
 ## Apoyo
 
 Este proyecto es libre y no comercial. Si te sirve, puedes apoyar su desarrollo en [Ko-fi](https://ko-fi.com/eddydktslorp) o con [Yape (QR)](https://raw.githubusercontent.com/eddydktslorp/Fake-Impostor/main/src/assets/apoyo-qr.png).
+
+<a href="https://raw.githubusercontent.com/eddydktslorp/Fake-Impostor/main/src/assets/apoyo-qr.png"><img src="src/assets/apoyo-qr.png" alt="Código QR de Yape para apoyar el desarrollo de Fake Impostor" width="240"></a>
