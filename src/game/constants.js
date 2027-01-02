@@ -1,11 +1,13 @@
 import { EXTRA_PACKAGES } from "./extraPackages.js";
 
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.1.0";
 
 export const STORAGE_KEYS = Object.freeze({
   config: "ei_cfg_v2",
   packages: "ei_paq_v2",
   players: "ei_jug_v2",
+  state: "ei_estado_v3",
+  backup: "ei_estado_v3_respaldo",
 });
 
 export const LIMITS = Object.freeze({
