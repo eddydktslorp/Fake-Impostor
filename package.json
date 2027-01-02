@@ -1,6 +1,6 @@
 {
   "name": "fake-impostor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Copia no oficial del juego El Impostor, adaptada para celulares.",
   "author": "eddydktslorp",
@@ -23,7 +23,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "test": "node --test tests/*.test.js",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleRelease",
+    "updater:metadata": "node scripts/updater-metadata.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.0",
